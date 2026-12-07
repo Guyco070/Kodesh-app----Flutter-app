@@ -134,8 +134,8 @@ class SitePagesContent {
   // ---------------------------------------------------------------------------
 
   static List<String> _contactLinesHe() => [
-    if (SiteContact.accessibilityCoordinatorName.isNotEmpty)
-      'רכז/ת נגישות: ${SiteContact.accessibilityCoordinatorName}',
+    if (SiteContact.accessibilityCoordinatorNameHe.isNotEmpty)
+      'רכז/ת נגישות: ${SiteContact.accessibilityCoordinatorNameHe}',
     if (SiteContact.email.isNotEmpty) 'דוא"ל: ${SiteContact.email}',
     if (SiteContact.phone.isNotEmpty) 'טלפון: ${SiteContact.phone}',
   ];
