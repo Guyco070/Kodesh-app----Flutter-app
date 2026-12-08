@@ -100,7 +100,7 @@
     "remindRoshHodeshSettingsAt": "הזכר לי יום לפני ראש חודש בשעה",
     "sfiratOmer": "ספירת העומר",
     "remindSfiratOmerSettingsAt": "הזכר לי לספור בעומר בשעה",
-    "roshHodeshReminderWillBeAdvanced": "תזכורת זו תוקדם לימי חול עד השעה שתיים בצהריים בשישי",
+    "roshHodeshReminderWillBeAdvanced": "תזכורת זו תוקדם לימי חול עד השעה שתיים בצהריים בשישי.",
     "updateRemindersTitle": "עדכן תזכורות",
 
     "all": "הכל",
@@ -163,6 +163,110 @@
     "testNotificationBody": "ההתראות עובדות כראוי!",
     "testNotificationSent": "התראת הבדיקה נשלחה",
     "notificationsNotAvailableOnWeb": "תזכורות אינן זמינות בדפדפן. פתחו את האפליקציה בטלפון כדי לקבל התראות.",
+
+    "navHome": "בית",
+    "navTimes": "זמנים",
+    "navPrayers": "תפילות",
+    "navReminders": "תזכורות",
+    "mainNavigation": "ניווט ראשי",
+    "candleLightingIn": "הדלקת נרות בעוד",
+    "shabbatEndsIn": "צאת שבת בעוד",
+    "shabbatBegins": "כניסת שבת",
+    "shabbatEnds": "צאת שבת",
+    "hoursColonMinutes": "שעות : דקות",
+    "shabbatShalom": "שבת שלום",
+    "prayerBook": "ספר תפילות",
+    "prayerVersion": "נוסח התפילה",
+    "countdownSemantics": "{label} {hours} שעות ו-{minutes} דקות",
+
+    "previousDay": "היום הקודם",
+
+    "nextDay": "היום הבא",
+
+    "chooseDate": "בחירת תאריך",
+
+    "chooseCity": "בחירת עיר",
+
+    "backToToday": "חזרה להיום",
+
+    "increaseTextSize": "הגדלת הטקסט",
+
+    "decreaseTextSize": "הקטנת הטקסט",
+
+    "resetTextSize": "גודל טקסט רגיל",
+
+    "splashTagline": "SHABBAT · ZMANIM · TEFILOT",
+
+    "splashLoading": "טוענים את זמני השבת",
+
+    "kodeshEmblemLabel": "סמל קודש",
+
+    "prayersSubtitle": "ספר תפילות",
+
+    "remindersSubtitle": "התראות מקומיות",
+
+    "greetingShabbat": "שבת שלום",
+
+    "greetingWeek": "שבוע טוב",
+
+    "appearance": "מראה",
+
+    "location": "מיקום",
+
+    "display": "תצוגה",
+
+    "sunsetToday": "שקיעה היום",
+
+    "nextRoshChodesh": "ראש חודש",
+
+    "todayWord": "היום",
+
+    "tomorrowWord": "מחר",
+
+    "inDaysCount": "בעוד {count} ימים",
+
+    "openReminders": "לתזכורות",
+
+    "remindersActive": "תזכורות פעילות",
+
+    "remindersActiveCount": "{count} מתוך {total} פעילות",
+
+    "omerTonight": "הלילה סופרים",
+
+    "omerDaysOfCounting": "49 ימי ספירה",
+
+    "omerNotNow": "ספירת העומר נספרת בין פסח לשבועות.",
+
+    "direction": "כיוון",
+
+    "compassNorth": "צ",
+
+    "compassSouth": "ד",
+
+    "compassEast": "מ",
+
+    "compassWest": "מע",
+
+    "languageTitle": "שפה",
+
+    "home": "ראשי",
+
+    "reminderBeforeEntry": "{time} לפני הכניסה",
+
+    "reminderAtTime": "בשעה {time}",
+
+    "notificationSound": "צליל התראה",
+
+    "notificationSoundSubtitle": "השמעת צליל עם התזכורות",
+
+    "notifications": "התראות",
+    "deleteTask": "מחיקת משימה",
+    "clearSearch": "ניקוי חיפוש",
+    "accessibilityMenu": "הצהרת נגישות",
+    "privacyMenu": "מדיניות פרטיות",
+    "compassMobileOnly": "המצפן דורש טלפון או טאבלט עם חיישן כיוון.",
+    "openInSefaria": "ללימוד בספריא",
+    "siteTitle": "קודש – זמני שבת, חגים וזמני היום",
     "dataSourcesTitle": "מקורות מידע",
     "dataSourcesHebcal": "זמני שבתות וחגים, זמני היום, התאריכים העבריים ולוח החגים מסופקים על ידי Hebcal.com, ברישיון Creative Commons ייחוס 4.0 (CC BY 4.0) – creativecommons.org/licenses/by/4.0",
     "dataSourcesOsm": "זיהוי עיר לפי מיקום: © OpenStreetMap contributors, הנתונים זמינים תחת רישיון Open Database License (ODbL) – openstreetmap.org/copyright",
