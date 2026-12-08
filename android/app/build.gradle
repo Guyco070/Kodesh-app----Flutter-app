@@ -8,7 +8,8 @@ plugins {
 
 android {
     namespace "com.pressondev.kodesh"
-    compileSdk flutter.compileSdkVersion
+    // Google Play requires targetSdk 36; compileSdk must be at least that.
+    compileSdk Math.max(flutter.compileSdkVersion, 36)
     ndkVersion flutter.ndkVersion
 
     compileOptions {
@@ -33,7 +34,7 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.
         minSdkVersion flutter.minSdkVersion
-        targetSdk 34
+        targetSdk 36
         versionCode flutter.versionCode
         versionName flutter.versionName
         multiDexEnabled true
