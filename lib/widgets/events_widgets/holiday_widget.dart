@@ -62,9 +62,8 @@ class HolidayWidget extends StatelessWidget {
     // Hanukkah candle lighting screen.
     final VoidCallback? onTap =
         isChanukah
-            ? () => Navigator.of(
-              context,
-            ).pushNamed(AdlakatNerotChanukah.routeName)
+            ? () =>
+                Navigator.of(context).pushNamed(AdlakatNerotChanukah.routeName)
             : null;
 
     String time = DateFormat('HH:mm').format(data.entryDate!);
