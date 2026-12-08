@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:kodesh_app/models/event.dart';
 import 'package:kodesh_app/models/holiday.dart';
 import 'package:kodesh_app/providers/events.dart';
+import 'package:kodesh_app/screens/tefilot/adlakat_nerot_chanukah.dart';
 import 'package:kodesh_app/widgets/date_with_time_left.dart';
 import 'package:kodesh_app/widgets/events_widgets/holiday_widget/fast_times_section.dart';
 import 'package:kodesh_app/api/l10n/app_localizations.dart';
@@ -34,7 +35,7 @@ class HolidayWidget extends StatelessWidget {
           FastTimesSection(data: holiday, isHebrewDate: isHebrewDate)
         else ...[
           if (data.entryDate != null)
-            entryDateFix(appLocalizations, isHebrewDate),
+            entryDateFix(context, appLocalizations, isHebrewDate),
           if (data.releaseDate != null)
             ListTile(
               title: Text(DateFormat('HH:mm').format(data.releaseDate!)),
@@ -50,10 +51,25 @@ class HolidayWidget extends StatelessWidget {
     );
   }
 
-  ListTile entryDateFix(AppLocalizations appLocalizations, bool isHebrewDate) {
+  ListTile entryDateFix(
+    BuildContext context,
+    AppLocalizations appLocalizations,
+    bool isHebrewDate,
+  ) {
+    final holiday = data;
+    final bool isChanukah = holiday is Holiday && holiday.isChanukah;
+    // On Hanukkah days, tapping the candle lighting row opens the
+    // Hanukkah candle lighting screen.
+    final VoidCallback? onTap =
+        isChanukah
+            ? () =>
+                Navigator.of(context).pushNamed(AdlakatNerotChanukah.routeName)
+            : null;
+
     String time = DateFormat('HH:mm').format(data.entryDate!);
     if (time == '00:00') {
       return ListTile(
+        onTap: onTap,
         title: Text(
           (data.entryHebrewDate != null && isHebrewDate)
               ? data.entryHebrewDate!
@@ -70,6 +86,7 @@ class HolidayWidget extends StatelessWidget {
       );
     }
     return ListTile(
+      onTap: onTap,
       title: Text(time),
       subtitle: Text(appLocalizations.entryAndLightingCandles),
       trailing: DateWithTimeLeft(
