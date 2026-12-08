@@ -41,6 +41,12 @@ class Holiday extends Event {
         o.contains('תשעה באב');
   }
 
+  /// Whether this holiday is one of the Hanukkah days.
+  bool get isChanukah =>
+      title.contains('Chanukah') ||
+      (titleOrig?.contains('Chanukah') ?? false) ||
+      (titleOrig?.contains('חנוכה') ?? false);
+
   bool get _isErev =>
       title.toLowerCase().contains('erev') ||
       title.contains('ערב') ||
