@@ -4,6 +4,7 @@ import 'package:kodesh_app/data/site_pages_content.dart';
 import 'package:kodesh_app/screens/accessibility_statement_screen.dart';
 import 'package:kodesh_app/screens/privacy_policy_screen.dart';
 import 'package:kodesh_app/theme/kodesh_palette.dart';
+import 'package:kodesh_app/widgets/about/data_sources_attribution.dart';
 import 'package:kodesh_app/widgets/brand/kodesh_emblem.dart';
 import 'package:kodesh_app/widgets/brand/kodesh_wordmark.dart';
 import 'package:kodesh_app/widgets/custom_app_bar.dart';
@@ -35,29 +36,35 @@ class AboutScreen extends StatelessWidget {
             ],
           ),
         ),
-        footer: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
+        footer: Column(
           children: [
-            TextButton.icon(
-              icon: const Icon(Icons.accessibility_new),
-              label: Text(appLocalizations.accessibilityMenu),
-              onPressed:
-                  () => Navigator.pushNamed(
-                    context,
-                    AccessibilityStatementScreen.routeName,
-                  ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                TextButton.icon(
+                  icon: const Icon(Icons.accessibility_new),
+                  label: Text(appLocalizations.accessibilityMenu),
+                  onPressed:
+                      () => Navigator.pushNamed(
+                        context,
+                        AccessibilityStatementScreen.routeName,
+                      ),
+                ),
+                TextButton.icon(
+                  icon: const Icon(Icons.privacy_tip_outlined),
+                  label: Text(appLocalizations.privacyMenu),
+                  onPressed:
+                      () => Navigator.pushNamed(
+                        context,
+                        PrivacyPolicyScreen.routeName,
+                      ),
+                ),
+              ],
             ),
-            TextButton.icon(
-              icon: const Icon(Icons.privacy_tip_outlined),
-              label: Text(appLocalizations.privacyMenu),
-              onPressed:
-                  () => Navigator.pushNamed(
-                    context,
-                    PrivacyPolicyScreen.routeName,
-                  ),
-            ),
+            const SizedBox(height: 16),
+            const DataSourcesAttribution(),
           ],
         ),
       ),
