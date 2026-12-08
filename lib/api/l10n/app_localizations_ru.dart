@@ -442,7 +442,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Напоминания недоступны в браузере. Откройте приложение на телефоне, чтобы получать уведомления.';
 
   @override
-  String get dataSourcesTitle => 'Источники данных';
+  String get dataSourcesTitle =>
+      'Источники данных';
 
   @override
   String get dataSourcesHebcal =>

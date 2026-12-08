@@ -443,7 +443,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los recordatorios no están disponibles en el navegador. Abra la aplicación en su teléfono para recibir notificaciones.';
 
   @override
-  String get dataSourcesTitle => 'Fuentes de datos';
+  String get dataSourcesTitle =>
+      'Fuentes de datos';
 
   @override
   String get dataSourcesHebcal =>

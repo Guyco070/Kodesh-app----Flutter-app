@@ -438,7 +438,8 @@ class AppLocalizationsHe extends AppLocalizations {
       'תזכורות אינן זמינות בדפדפן. פתחו את האפליקציה בטלפון כדי לקבל התראות.';
 
   @override
-  String get dataSourcesTitle => 'מקורות מידע';
+  String get dataSourcesTitle =>
+      'מקורות מידע';
 
   @override
   String get dataSourcesHebcal =>

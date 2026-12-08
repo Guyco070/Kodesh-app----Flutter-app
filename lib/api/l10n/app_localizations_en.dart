@@ -441,7 +441,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminders aren\'t available in the browser. Open the app on your phone to receive notifications.';
 
   @override
-  String get dataSourcesTitle => 'Data sources';
+  String get dataSourcesTitle =>
+      'Data sources';
 
   @override
   String get dataSourcesHebcal =>
