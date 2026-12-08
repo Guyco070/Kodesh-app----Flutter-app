@@ -74,3 +74,6 @@ coverage/
 # Site audit tooling
 tool/site_audit/node_modules/
 tool/site_audit/audit-out/
+
+# Temp file written by the app/tests at runtime
+desiredFileName.txt
