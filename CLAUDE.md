@@ -128,6 +128,7 @@ Project skills live in `.claude/skills/`. Use them:
 ## Branches and deployment
 
 - `dev-deployed` is what the website shows: every push runs `.github/workflows/deploy.yml` (GitHub Pages). A failed build leaves the previous version live.
+- **Always ask the developer before merging or pushing anything into `dev-deployed`**, even after a branch was merged into `master`. Merging into `master` does not imply permission to deploy.
 - Work on a branch opened from `dev-deployed` (`fix/*`, `feature/*`), verify it, then merge with `/deploy-dev`.
 - `master` is the stable line; CI (`ci.yml`) runs format, analyze and tests on it.
 
