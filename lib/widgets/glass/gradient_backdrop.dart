@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:kodesh_app/helpers/web_chrome_color.dart';
 import 'package:kodesh_app/theme/kodesh_palette.dart';
 import 'package:kodesh_app/theme/kodesh_theme.dart';
 import 'package:kodesh_app/widgets/glass/gradient_backdrop/drifting_orb.dart';
@@ -70,6 +71,20 @@ class _GradientBackdropState extends State<GradientBackdrop>
   Widget build(BuildContext context) {
     final b = widget.backdrop;
     final isDark = widget.followDarkMode && KodeshGlassTheme.isDarkOf(context);
+
+    // The screen in front (top route, visible tab) paints the area behind
+    // the phone's status bar on web with the top color of its scene.
+    final isInFront =
+        (ModalRoute.of(context)?.isCurrent ?? true) &&
+        TickerMode.valuesOf(context).enabled;
+    if (kIsWeb && isInFront) {
+      final top = b.colors.first;
+      final color =
+          isDark ? Color.alphaBlend(KodeshPalette.darkOverlay, top) : top;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => setWebChromeColor(color),
+      );
+    }
 
     return ExcludeSemantics(
       child: RepaintBoundary(
