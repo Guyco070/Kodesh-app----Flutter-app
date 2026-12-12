@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:kodesh_app/helpers/web_chrome_color.dart';
 import 'package:kodesh_app/theme/kodesh_palette.dart';
 import 'package:kodesh_app/theme/kodesh_theme.dart';
 import 'package:kodesh_app/widgets/glass/gradient_backdrop/drifting_orb.dart';
@@ -10,7 +12,8 @@ import 'package:kodesh_app/widgets/glass/gradient_backdrop/star_of_david_painter
 /// two slowly drifting glows and a Star of David slowly turning on its
 /// diagonal axis.
 ///
-/// Motion stops when the user asked the system to reduce animations.
+/// Motion stops when the user asked the system to reduce animations, and
+/// always on web.
 /// In dark mode a dark veil is laid over the scene.
 ///
 /// Use it through `GlassScaffold`; use it directly only for a full-screen
@@ -47,7 +50,10 @@ class _GradientBackdropState extends State<GradientBackdrop>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduceMotion = MediaQuery.of(context).disableAnimations;
+    // On web the moving scene costs too much: redrawing it every frame
+    // halves the frame rate on phones (and while scrolling), so the web
+    // shows it still.
+    final reduceMotion = MediaQuery.of(context).disableAnimations || kIsWeb;
     if (reduceMotion) {
       _clock.stop();
     } else if (!_clock.isAnimating) {
@@ -65,6 +71,20 @@ class _GradientBackdropState extends State<GradientBackdrop>
   Widget build(BuildContext context) {
     final b = widget.backdrop;
     final isDark = widget.followDarkMode && KodeshGlassTheme.isDarkOf(context);
+
+    // The screen in front (top route, visible tab) paints the area behind
+    // the phone's status bar on web with the top color of its scene.
+    final isInFront =
+        (ModalRoute.of(context)?.isCurrent ?? true) &&
+        TickerMode.valuesOf(context).enabled;
+    if (kIsWeb && isInFront) {
+      final top = b.colors.first;
+      final color =
+          isDark ? Color.alphaBlend(KodeshPalette.darkOverlay, top) : top;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => setWebChromeColor(color),
+      );
+    }
 
     return ExcludeSemantics(
       child: RepaintBoundary(
