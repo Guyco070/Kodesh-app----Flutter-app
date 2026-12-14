@@ -33,11 +33,6 @@ Event? nextSpecialEvent(List<Event> events, DateTime now) {
   return null;
 }
 
-/// Whether the home greeting is "Shabbat Shalom" (Friday and Shabbat)
-/// rather than "Shavua Tov".
-bool isShabbatGreetingDay(DateTime now) =>
-    now.weekday == DateTime.friday || now.weekday == DateTime.saturday;
-
 /// The Omer count to show now: tomorrow's date is counted tonight, so from
 /// noon on this is tomorrow's Omer day; before noon, the one counted last
 /// night (today's date). Returns null outside the Omer.

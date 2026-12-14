@@ -522,11 +522,8 @@
 
     "remindersSubtitle": "Local notifications",
 
-    "greetingShabbat": "Shabbat Shalom",
-    "@greetingShabbat": {"description": "Home screen title on Friday and Shabbat"},
-
-    "greetingWeek": "Shavua Tov",
-    "@greetingWeek": {"description": "Home screen title Sunday to Thursday"},
+    "appName": "Kodesh",
+    "@appName": {"description": "App name, shown as the home screen title"},
 
     "appearance": "Appearance",
 

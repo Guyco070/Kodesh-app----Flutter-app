@@ -525,10 +525,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get remindersSubtitle => 'Локальные уведомления';
 
   @override
-  String get greetingShabbat => 'Шабат шалом';
-
-  @override
-  String get greetingWeek => 'Шавуа тов';
+  String get appName => 'Кодеш';
 
   @override
   String get appearance => 'Оформление';
