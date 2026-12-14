@@ -526,9 +526,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get remindersSubtitle => 'Notificaciones locales';
 
   @override
-  String get appName => 'Kodesh';
-
-  @override
   String get appearance => 'Apariencia';
 
   @override

@@ -521,9 +521,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get remindersSubtitle => 'התראות מקומיות';
 
   @override
-  String get appName => 'קודש';
-
-  @override
   String get appearance => 'מראה';
 
   @override
