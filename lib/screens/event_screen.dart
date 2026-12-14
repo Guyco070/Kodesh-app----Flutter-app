@@ -607,12 +607,14 @@ class _EventScreenState extends State<EventScreen> with WidgetsBindingObserver {
 
     return DefaultScaffold(
       backdrop: isTimesTab ? KodeshBackdrop.zmanim : KodeshBackdrop.home,
+      // Home: just today's weekday, small; Times: its own heading.
       title:
           isTimesTab
               ? l.todayTimes
-              : (isShabbatGreetingDay(DateTime.now())
-                  ? l.greetingShabbat
-                  : l.greetingWeek),
+              : DateFormat.EEEE(
+                Localizations.localeOf(context).toLanguageTag(),
+              ).format(DateTime.now()),
+      smallTitle: !isTimesTab,
       subtitle: _headerSubtitle(events, isTimesTab),
       body: RefreshIndicator(
         onRefresh: () async {

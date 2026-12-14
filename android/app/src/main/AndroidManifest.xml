@@ -6,6 +6,8 @@
          notifications on time and to restore them after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <!-- Android 13+: required to show any notification. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
     <!-- Lets url_launcher open web links (Android 11+ package visibility) -->
     <queries>

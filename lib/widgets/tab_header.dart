@@ -12,10 +12,19 @@ import 'package:kodesh_app/widgets/glass/glass_round_button.dart';
 ///
 /// Pushed screens use `CustomAppBar` instead.
 class TabHeader extends StatelessWidget implements PreferredSizeWidget {
-  const TabHeader({super.key, required this.title, this.subtitle});
+  const TabHeader({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.smallTitle = false,
+  });
 
   final String title;
   final String? subtitle;
+
+  /// Shows [title] at a modest size instead of the big bold heading (the
+  /// home tab, where the title is just the day of the week).
+  final bool smallTitle;
 
   /// Width of the tabs' content column, side padding included.
   static const double maxContentWidth = 672;
@@ -82,10 +91,13 @@ class TabHeader extends StatelessWidget implements PreferredSizeWidget {
                               child: Text(
                                 title,
                                 maxLines: 1,
-                                style: const TextStyle(
-                                  fontSize: 34,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: -0.5,
+                                style: TextStyle(
+                                  fontSize: smallTitle ? 22 : 34,
+                                  fontWeight:
+                                      smallTitle
+                                          ? FontWeight.w700
+                                          : FontWeight.w800,
+                                  letterSpacing: smallTitle ? 0 : -0.5,
                                   height: 1.15,
                                   color: Colors.white,
                                 ),

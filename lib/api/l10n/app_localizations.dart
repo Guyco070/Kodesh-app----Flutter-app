@@ -1068,18 +1068,6 @@ abstract class AppLocalizations {
   /// **'Local notifications'**
   String get remindersSubtitle;
 
-  /// Home screen title on Friday and Shabbat
-  ///
-  /// In en, this message translates to:
-  /// **'Shabbat Shalom'**
-  String get greetingShabbat;
-
-  /// Home screen title Sunday to Thursday
-  ///
-  /// In en, this message translates to:
-  /// **'Shavua Tov'**
-  String get greetingWeek;
-
   /// No description provided for @appearance.
   ///
   /// In en, this message translates to:

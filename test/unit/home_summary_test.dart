@@ -36,12 +36,6 @@ void main() {
     expect(findZman(null, 'sunset'), isNull);
   });
 
-  test('Shabbat greeting on Friday and Saturday only', () {
-    expect(isShabbatGreetingDay(DateTime(2026, 11, 20)), isTrue); // Fri
-    expect(isShabbatGreetingDay(DateTime(2026, 11, 21)), isTrue); // Sat
-    expect(isShabbatGreetingDay(DateTime(2026, 11, 15)), isFalse); // Sun
-  });
-
   group('currentOmer', () {
     SfiratOmer omer(int day, DateTime date) => SfiratOmer(
       title: 'day $day',

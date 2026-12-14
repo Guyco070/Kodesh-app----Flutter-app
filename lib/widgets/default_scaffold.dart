@@ -16,12 +16,16 @@ class DefaultScaffold extends StatelessWidget {
     required this.title,
     required this.body,
     this.subtitle,
+    this.smallTitle = false,
     this.backdrop = KodeshBackdrop.home,
     this.floatingActionButton,
   });
 
   final String title;
   final String? subtitle;
+
+  /// See [TabHeader.smallTitle].
+  final bool smallTitle;
   final Widget body;
   final Widget? floatingActionButton;
 
@@ -34,7 +38,11 @@ class DefaultScaffold extends StatelessWidget {
       backdrop: backdrop,
       drawer: KodeshLayout.hasSidebar(context) ? null : const AppDrawer(),
       onDrawerChanged: context.read<HomeTabController>().setDrawerOpen,
-      appBar: TabHeader(title: title, subtitle: subtitle),
+      appBar: TabHeader(
+        title: title,
+        subtitle: subtitle,
+        smallTitle: smallTitle,
+      ),
       floatingActionButton: floatingActionButton,
       body: body,
     );
