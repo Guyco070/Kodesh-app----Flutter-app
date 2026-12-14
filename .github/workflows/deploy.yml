@@ -35,7 +35,10 @@ jobs:
         # Set the repository variable BASE_HREF to "/" once the site is served
         # from its own domain (web/CNAME); until then it lives under the repo
         # path on github.io.
-        run: flutter build web --release --base-href "${{ vars.BASE_HREF || '/Kodesh-app----Flutter-app/' }}"
+        # --wasm: browsers that support WebAssembly GC (current Chrome,
+        # Safari, Firefox) get the faster skwasm renderer; others fall back
+        # to the JavaScript + CanvasKit build included alongside it.
+        run: flutter build web --wasm --release --base-href "${{ vars.BASE_HREF || '/Kodesh-app----Flutter-app/' }}"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
