@@ -29,7 +29,7 @@ step "gen-l10n"     flutter gen-l10n
 step "format"       dart format lib/ test/
 step "analyze"      analyze
 step "unit tests"   flutter test test/unit/
-step "web build"    flutter build web --release --base-href /
+step "web build"    flutter build web --wasm --release --base-href /
 
 if [ -n "$(git status --porcelain lib test)" ]; then
   echo "Note: gen-l10n/format changed files. Review and commit them:"

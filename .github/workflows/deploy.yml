@@ -35,7 +35,22 @@ jobs:
         # Set the repository variable BASE_HREF to "/" once the site is served
         # from its own domain (web/CNAME); until then it lives under the repo
         # path on github.io.
-        run: flutter build web --release --base-href "${{ vars.BASE_HREF || '/Kodesh-app----Flutter-app/' }}"
+        # --wasm: browsers that support WebAssembly GC (current Chrome,
+        # Safari, Firefox) get the faster skwasm renderer; others fall back
+        # to the JavaScript + CanvasKit build included alongside it.
+        run: flutter build web --wasm --release --base-href "${{ vars.BASE_HREF || '/Kodesh-app----Flutter-app/' }}"
+
+      - name: Version the app's code files
+        # The app's code files keep the same names on every build, so Safari
+        # (above all a site saved to the iPhone home screen) can keep running
+        # an old copy after a deploy. Adding the commit to their URLs makes
+        # each deploy load fresh code.
+        run: |
+          v="${GITHUB_SHA::8}"
+          sed -i -E "s/\"(main\.dart\.(js|mjs|wasm))\"/\"\1?v=$v\"/g" build/web/flutter_bootstrap.js
+          sed -i "s/src=\"flutter_bootstrap\.js\"/src=\"flutter_bootstrap.js?v=$v\"/" build/web/index.html
+          grep -q "main.dart.js?v=$v" build/web/flutter_bootstrap.js
+          grep -q "flutter_bootstrap.js?v=$v" build/web/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
