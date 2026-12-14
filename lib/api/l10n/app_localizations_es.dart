@@ -526,10 +526,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get remindersSubtitle => 'Notificaciones locales';
 
   @override
-  String get greetingShabbat => 'Shabat Shalom';
-
-  @override
-  String get greetingWeek => 'Shavua Tov';
+  String get appName => 'Kodesh';
 
   @override
   String get appearance => 'Apariencia';
