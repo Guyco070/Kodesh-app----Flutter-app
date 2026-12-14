@@ -522,9 +522,6 @@
 
     "remindersSubtitle": "Local notifications",
 
-    "appName": "Kodesh",
-    "@appName": {"description": "App name, shown as the home screen title"},
-
     "appearance": "Appearance",
 
     "location": "Location",

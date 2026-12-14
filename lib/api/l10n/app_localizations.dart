@@ -1068,12 +1068,6 @@ abstract class AppLocalizations {
   /// **'Local notifications'**
   String get remindersSubtitle;
 
-  /// App name, shown as the home screen title
-  ///
-  /// In en, this message translates to:
-  /// **'Kodesh'**
-  String get appName;
-
   /// No description provided for @appearance.
   ///
   /// In en, this message translates to:
