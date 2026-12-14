@@ -1,21 +1,48 @@
-// ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
-// ignore: deprecated_member_use
-import 'dart:js' as js;
+import 'dart:async';
+import 'dart:js_interop';
 
-Future<({double lat, double lng, String tzid})?> requestGeolocation() async {
+import 'package:web/web.dart' as web;
+
+/// `Intl.DateTimeFormat`, to read the browser's time zone.
+@JS('Intl.DateTimeFormat')
+extension type _DateTimeFormat._(JSObject _) implements JSObject {
+  external factory _DateTimeFormat();
+  external _ResolvedOptions resolvedOptions();
+}
+
+extension type _ResolvedOptions._(JSObject _) implements JSObject {
+  external String? get timeZone;
+}
+
+/// Asks the browser for the device's position and time zone. Returns null
+/// when the user refuses or the position cannot be found.
+///
+/// Uses `package:web` (not `dart:html`) so it also works in the WebAssembly
+/// build.
+Future<({double lat, double lng, String tzid})?> requestGeolocation() {
+  final completer = Completer<({double lat, double lng, String tzid})?>();
   try {
-    final pos = await html.window.navigator.geolocation.getCurrentPosition();
-    final lat = (pos.coords!.latitude as num).toDouble();
-    final lng = (pos.coords!.longitude as num).toDouble();
-    final tzid =
-        js.context.callMethod('eval', [
-              'Intl.DateTimeFormat().resolvedOptions().timeZone',
-            ])
-            as String? ??
-        'UTC';
-    return (lat: lat, lng: lng, tzid: tzid);
+    web.window.navigator.geolocation.getCurrentPosition(
+      ((web.GeolocationPosition pos) {
+        if (completer.isCompleted) return;
+        String tzid;
+        try {
+          tzid = _DateTimeFormat().resolvedOptions().timeZone ?? 'UTC';
+        } catch (_) {
+          tzid = 'UTC';
+        }
+        completer.complete((
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          tzid: tzid,
+        ));
+      }).toJS,
+      ((web.GeolocationPositionError _) {
+        if (!completer.isCompleted) completer.complete(null);
+      }).toJS,
+    );
   } catch (_) {
-    return null;
+    if (!completer.isCompleted) completer.complete(null);
   }
+  return completer.future;
 }
