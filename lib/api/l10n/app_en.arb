@@ -601,5 +601,11 @@
     "dataSourcesOsm": "City detection by location: © OpenStreetMap contributors, data available under the Open Database License (ODbL) – openstreetmap.org/copyright",
     "@dataSourcesOsm": { "description": "Attribution for OpenStreetMap Nominatim reverse geocoding (required by ODbL)" },
     "dataSourcesSefaria": "Daf Yomi schedule provided by Sefaria (sefaria.org)",
-    "@dataSourcesSefaria": { "description": "Attribution for the Sefaria Daf Yomi schedule" }
+    "@dataSourcesSefaria": { "description": "Attribution for the Sefaria Daf Yomi schedule" },
+    "widgetOpenAppToUpdate": "Open Kodesh to update the times",
+    "@widgetOpenAppToUpdate": {"description": "Shown on the home-screen widget when its saved Shabbat times have passed"},
+    "siriShabbatEntry": "Shabbat begins in {city} on {day} at {time}.",
+    "@siriShabbatEntry": {"description": "Siri's spoken answer for when Shabbat begins; day is a weekday and date, time is HH:mm", "placeholders": {"city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}},
+    "siriShabbatExit": "Shabbat ends in {city} on {day} at {time}.",
+    "@siriShabbatExit": {"description": "Siri's spoken answer for when Shabbat ends; day is a weekday and date, time is HH:mm", "placeholders": {"city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}}
 }

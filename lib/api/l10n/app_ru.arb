@@ -301,5 +301,8 @@
     "dataSourcesTitle": "Источники данных",
     "dataSourcesHebcal": "Время наступления и исхода субботы и праздников, зманим, еврейские даты и календарь праздников предоставлены Hebcal.com по лицензии Creative Commons Attribution 4.0 (CC BY 4.0) – creativecommons.org/licenses/by/4.0",
     "dataSourcesOsm": "Определение города по местоположению: © участники OpenStreetMap, данные доступны по лицензии Open Database License (ODbL) – openstreetmap.org/copyright",
-    "dataSourcesSefaria": "Расписание Даф Йоми предоставлено Sefaria (sefaria.org)"
+    "dataSourcesSefaria": "Расписание Даф Йоми предоставлено Sefaria (sefaria.org)",
+    "widgetOpenAppToUpdate": "Откройте Kodesh, чтобы обновить время",
+    "siriShabbatEntry": "Шаббат начинается в городе {city}: {day}, в {time}.",
+    "siriShabbatExit": "Шаббат заканчивается в городе {city}: {day}, в {time}."
 }

@@ -641,4 +641,17 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get dataSourcesSefaria =>
       'לוח הדף היומי מסופק על ידי ספריא (sefaria.org)';
+
+  @override
+  String get widgetOpenAppToUpdate => 'פתחו את קודש לעדכון הזמנים';
+
+  @override
+  String siriShabbatEntry(String city, String day, String time) {
+    return 'כניסת שבת ב$city ב$day בשעה $time.';
+  }
+
+  @override
+  String siriShabbatExit(String city, String day, String time) {
+    return 'צאת שבת ב$city ב$day בשעה $time.';
+  }
 }

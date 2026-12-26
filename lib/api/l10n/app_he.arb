@@ -266,5 +266,8 @@
     "dataSourcesTitle": "מקורות מידע",
     "dataSourcesHebcal": "זמני שבתות וחגים, זמני היום, התאריכים העבריים ולוח החגים מסופקים על ידי Hebcal.com, ברישיון Creative Commons ייחוס 4.0 (CC BY 4.0) – creativecommons.org/licenses/by/4.0",
     "dataSourcesOsm": "זיהוי עיר לפי מיקום: © OpenStreetMap contributors, הנתונים זמינים תחת רישיון Open Database License (ODbL) – openstreetmap.org/copyright",
-    "dataSourcesSefaria": "לוח הדף היומי מסופק על ידי ספריא (sefaria.org)"
+    "dataSourcesSefaria": "לוח הדף היומי מסופק על ידי ספריא (sefaria.org)",
+    "widgetOpenAppToUpdate": "פתחו את קודש לעדכון הזמנים",
+    "siriShabbatEntry": "כניסת שבת ב{city} ב{day} בשעה {time}.",
+    "siriShabbatExit": "צאת שבת ב{city} ב{day} בשעה {time}."
 }
