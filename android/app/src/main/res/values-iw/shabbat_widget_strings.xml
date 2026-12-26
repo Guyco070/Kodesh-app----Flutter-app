@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shabbat_widget_name">זמני שבת</string>
+    <string name="shabbat_widget_description">הדלקת נרות והבדלה לשבת הקרובה</string>
+    <string name="shabbat_widget_empty">פתחו את קודש כדי לטעון את זמני השבת</string>
+</resources>

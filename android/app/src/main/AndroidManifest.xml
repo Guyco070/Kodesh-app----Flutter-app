@@ -29,6 +29,13 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Home-screen widget with the next Shabbat's times. -->
+        <receiver android:name=".ShabbatWidgetProvider" android:exported="false" android:label="@string/shabbat_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/shabbat_widget_info" />
+        </receiver>
         <!-- Receivers flutter_local_notifications needs: without them
              zonedSchedule() sets alarms that show nothing when they go off. -->
         <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shabbat_widget_name">Время Шаббата</string>
+    <string name="shabbat_widget_description">Зажигание свечей и Авдала в ближайший Шаббат</string>
+    <string name="shabbat_widget_empty">Откройте Kodesh, чтобы загрузить время Шаббата</string>
+</resources>
