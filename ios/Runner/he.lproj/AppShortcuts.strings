@@ -1,0 +1,5 @@
+/* Siri phrases in Hebrew; ${applicationName} is the app's name. */
+"When does Shabbat start in ${applicationName}" = "מתי נכנסת שבת ב${applicationName}";
+"Candle lighting time in ${applicationName}" = "מתי הדלקת נרות ב${applicationName}";
+"When does Shabbat end in ${applicationName}" = "מתי יוצאת שבת ב${applicationName}";
+"Havdalah time in ${applicationName}" = "מתי הבדלה ב${applicationName}";

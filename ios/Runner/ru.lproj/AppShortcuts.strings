@@ -1,0 +1,5 @@
+/* Siri phrases in Russian; ${applicationName} is the app's name. */
+"When does Shabbat start in ${applicationName}" = "Когда начинается Шаббат в ${applicationName}";
+"Candle lighting time in ${applicationName}" = "Время зажигания свечей в ${applicationName}";
+"When does Shabbat end in ${applicationName}" = "Когда заканчивается Шаббат в ${applicationName}";
+"Havdalah time in ${applicationName}" = "Время Авдалы в ${applicationName}";
