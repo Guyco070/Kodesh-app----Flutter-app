@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shabbat_widget_name">Horarios de Shabat y fiestas</string>
+    <string name="shabbat_widget_description">Inicio y fin del próximo Shabat, fiesta o ayuno</string>
+    <string name="shabbat_widget_empty">Abre Kodesh para cargar los horarios</string>
+</resources>

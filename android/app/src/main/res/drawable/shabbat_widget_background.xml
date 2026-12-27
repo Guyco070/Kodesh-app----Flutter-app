@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's deep-blue gradient, with the system widget corner radius. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="#0B2C70"
+        android:endColor="#1B1740" />
+    <corners android:radius="@dimen/shabbat_widget_radius" />
+</shape>

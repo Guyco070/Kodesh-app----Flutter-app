@@ -646,4 +646,37 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get dataSourcesSefaria =>
       'Расписание Даф Йоми предоставлено Sefaria (sefaria.org)';
+
+  @override
+  String get widgetOpenAppToUpdate => 'Откройте Kodesh, чтобы обновить время';
+
+  @override
+  String siriShabbatEntry(String city, String day, String time) {
+    return 'Шаббат начинается в городе $city: $day, в $time.';
+  }
+
+  @override
+  String siriShabbatExit(String city, String day, String time) {
+    return 'Шаббат заканчивается в городе $city: $day, в $time.';
+  }
+
+  @override
+  String siriHolidayEntry(String name, String city, String day, String time) {
+    return '$name: начало в городе $city: $day, в $time.';
+  }
+
+  @override
+  String siriHolidayExit(String name, String city, String day, String time) {
+    return '$name: окончание в городе $city: $day, в $time.';
+  }
+
+  @override
+  String siriFastStart(String name, String city, String day, String time) {
+    return '$name: пост начинается в городе $city: $day, в $time.';
+  }
+
+  @override
+  String siriFastEnd(String name, String city, String day, String time) {
+    return '$name: пост заканчивается в городе $city: $day, в $time.';
+  }
 }

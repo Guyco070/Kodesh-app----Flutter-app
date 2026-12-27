@@ -648,4 +648,38 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get dataSourcesSefaria =>
       'Calendario del Daf Yomi proporcionado por Sefaria (sefaria.org)';
+
+  @override
+  String get widgetOpenAppToUpdate =>
+      'Abre Kodesh para actualizar los horarios';
+
+  @override
+  String siriShabbatEntry(String city, String day, String time) {
+    return 'Shabat comienza en $city el $day a las $time.';
+  }
+
+  @override
+  String siriShabbatExit(String city, String day, String time) {
+    return 'Shabat termina en $city el $day a las $time.';
+  }
+
+  @override
+  String siriHolidayEntry(String name, String city, String day, String time) {
+    return '$name comienza en $city el $day a las $time.';
+  }
+
+  @override
+  String siriHolidayExit(String name, String city, String day, String time) {
+    return '$name termina en $city el $day a las $time.';
+  }
+
+  @override
+  String siriFastStart(String name, String city, String day, String time) {
+    return '$name: el ayuno comienza en $city el $day a las $time.';
+  }
+
+  @override
+  String siriFastEnd(String name, String city, String day, String time) {
+    return '$name: el ayuno termina en $city el $day a las $time.';
+  }
 }

@@ -1289,6 +1289,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daf Yomi schedule provided by Sefaria (sefaria.org)'**
   String get dataSourcesSefaria;
+
+  /// Shown on the home-screen widget when its saved Shabbat times have passed
+  ///
+  /// In en, this message translates to:
+  /// **'Open Kodesh to update the times'**
+  String get widgetOpenAppToUpdate;
+
+  /// Siri's spoken answer for when Shabbat begins; day is a weekday and date, time is HH:mm
+  ///
+  /// In en, this message translates to:
+  /// **'Shabbat begins in {city} on {day} at {time}.'**
+  String siriShabbatEntry(String city, String day, String time);
+
+  /// Siri's spoken answer for when Shabbat ends; day is a weekday and date, time is HH:mm
+  ///
+  /// In en, this message translates to:
+  /// **'Shabbat ends in {city} on {day} at {time}.'**
+  String siriShabbatExit(String city, String day, String time);
+
+  /// Siri's spoken answer for when a holiday begins; day is a weekday and date, time is HH:mm
+  ///
+  /// In en, this message translates to:
+  /// **'{name} begins in {city} on {day} at {time}.'**
+  String siriHolidayEntry(String name, String city, String day, String time);
+
+  /// Siri's spoken answer for when a holiday ends; day is a weekday and date, time is HH:mm
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ends in {city} on {day} at {time}.'**
+  String siriHolidayExit(String name, String city, String day, String time);
+
+  /// Siri's spoken answer for when a fast begins; day is a weekday and date, time is HH:mm
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: the fast begins in {city} on {day} at {time}.'**
+  String siriFastStart(String name, String city, String day, String time);
+
+  /// Siri's spoken answer for when a fast ends; day is a weekday and date, time is HH:mm
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: the fast ends in {city} on {day} at {time}.'**
+  String siriFastEnd(String name, String city, String day, String time);
 }
 
 class _AppLocalizationsDelegate

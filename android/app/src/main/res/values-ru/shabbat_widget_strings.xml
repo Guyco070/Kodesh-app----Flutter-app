@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shabbat_widget_name">Время Шаббата и праздников</string>
+    <string name="shabbat_widget_description">Начало и конец ближайшего Шаббата, праздника или поста</string>
+    <string name="shabbat_widget_empty">Откройте Kodesh, чтобы загрузить время</string>
+</resources>

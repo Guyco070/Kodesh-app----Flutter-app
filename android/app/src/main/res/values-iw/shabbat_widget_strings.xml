@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shabbat_widget_name">זמני שבת וחג</string>
+    <string name="shabbat_widget_description">כניסה ויציאה של השבת, החג או הצום הקרוב</string>
+    <string name="shabbat_widget_empty">פתחו את קודש כדי לטעון את הזמנים</string>
+</resources>

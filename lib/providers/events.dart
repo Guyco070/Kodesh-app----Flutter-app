@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:kodesh_app/data/cities.dart';
 import 'package:kodesh_app/helpers/app_logger.dart';
+import 'package:kodesh_app/helpers/city_display.dart';
 import 'package:kodesh_app/helpers/dates.dart';
 import 'package:kodesh_app/models/event.dart';
 import 'package:kodesh_app/providers/language_change_provider.dart';
@@ -17,6 +18,7 @@ import 'package:kodesh_app/models/molad.dart';
 import 'package:kodesh_app/models/hebcal_holiday.dart';
 import 'package:kodesh_app/models/zman.dart';
 import 'package:kodesh_app/models/zmanim_display_mode.dart';
+import 'package:kodesh_app/services/home_widget_service.dart';
 import 'package:kodesh_app/widgets/events_widgets/holiday_widget.dart';
 import 'package:kodesh_app/widgets/events_widgets/molad_widget.dart';
 import 'package:kodesh_app/widgets/events_widgets/rosh_chodesh_widget.dart';
@@ -372,6 +374,7 @@ class Events with ChangeNotifier {
         _lastEventsFetch = DateTime.now();
         _cacheEventsItems(items, lang: lang);
         notifyListeners();
+        _refreshHomeWidget(lang);
         fetchAndSetHebrewDatesProducts();
         _populateFastTimes(_eventsItems!);
         return _eventsItems;
@@ -397,6 +400,15 @@ class Events with ChangeNotifier {
       notifyListeners();
       return null;
     }
+  }
+
+  /// Updates the home-screen widgets and Siri for the chosen city.
+  void _refreshHomeWidget(String langCode) {
+    HomeWidgetService.refresh(
+      cityCode: city,
+      cityName: cityLabel(city, langCode, cities),
+      languageCode: langCode,
+    );
   }
 
   Future<void> _cacheEventsItems(List items, {String? lang}) async {
