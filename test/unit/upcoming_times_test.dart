@@ -161,6 +161,24 @@ void main() {
     expect(times.fasts.single.kind, UpcomingTimeKind.holiday);
   });
 
+  test('reads the Chanukah lighting times next to Shabbat', () {
+    final times = upcomingTimes([
+      _day(
+        '2027-12-31T16:05:00+02:00',
+        'Chanukah: 8 Candles',
+        'חנוכה: ח׳ נרות',
+      ),
+      _candles('2027-12-31T16:05:00+02:00'),
+      _parasha('2028-01-01', 'Miketz'),
+      _day('2028-01-01', 'Chanukah: 8th Day', 'חנוכה: יום ח׳'),
+      _havdalah('2028-01-01T17:26:00+02:00'),
+    ]);
+    expect(times.chanukah.single.title, 'Chanukah: 8 Candles');
+    expect(times.chanukah.single.time, DateTime(2027, 12, 31, 16, 5));
+    expect(times.blocks.single.title, 'Miketz');
+    expect(times.holidays, isEmpty);
+  });
+
   test('skips candles whose havdalah is not in the response', () {
     final times = upcomingTimes([
       _havdalah('2027-04-22T19:50:00+03:00'),

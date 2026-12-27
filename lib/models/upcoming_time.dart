@@ -16,6 +16,15 @@ class UpcomingTime {
   final DateTime end;
 }
 
+/// The lighting of one night's Chanukah candles.
+class ChanukahLighting {
+  const ChanukahLighting({required this.title, required this.time});
+
+  /// Which night it is ("Chanukah: 3 Candles").
+  final String title;
+  final DateTime time;
+}
+
 /// The coming Shabbatot, holidays and fasts, each list soonest first.
 class UpcomingTimes {
   const UpcomingTimes({
@@ -23,6 +32,7 @@ class UpcomingTimes {
     required this.shabbatot,
     required this.holidays,
     required this.fasts,
+    this.chanukah = const [],
   });
 
   /// From the first candle lighting to havdalah. A Shabbat next to a holiday,
@@ -38,4 +48,7 @@ class UpcomingTimes {
   /// Every fast. Yom Kippur is here too, with the kind
   /// [UpcomingTimeKind.holiday].
   final List<UpcomingTime> fasts;
+
+  /// The eight nights of Chanukah.
+  final List<ChanukahLighting> chanukah;
 }

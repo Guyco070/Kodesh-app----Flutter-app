@@ -19,6 +19,14 @@ data class SavedItem(
     val showUntil: Date,
 )
 
+/** One night's Chanukah candle lighting, shown on that day only. */
+data class SavedChanukah(
+    val title: String,
+    val time: String,
+    val showFrom: Date,
+    val showUntil: Date,
+)
+
 /**
  * The coming times the Flutter app saved last. The names match HomeWidgetKeys
  * in lib/helpers/home_widget_data.dart.
@@ -28,9 +36,14 @@ data class SavedTimes(
     val language: String,
     val staleText: String,
     val items: List<SavedItem>,
+    val chanukah: List<SavedChanukah>,
 ) {
   /** The item to show at [now]: the current one until it is over, then the next. */
   fun next(now: Date): SavedItem? = items.firstOrNull { it.showUntil.after(now) }
+
+  /** The Chanukah candles of the day of [now], if there are any. */
+  fun chanukah(now: Date): SavedChanukah? =
+      chanukah.firstOrNull { !it.showFrom.after(now) && it.showUntil.after(now) }
 
   companion object {
     private const val STORAGE_KEY = "kodesh_times"
@@ -41,11 +54,14 @@ data class SavedTimes(
       return try {
         val json = JSONObject(raw)
         val list = json.getJSONArray("items")
+        val nights = json.getJSONArray("chanukah")
         SavedTimes(
             city = json.optString("city"),
             language = json.optString("language"),
             staleText = json.optString("staleText"),
             items = (0 until list.length()).mapNotNull { parse(list.getJSONObject(it)) },
+            chanukah =
+                (0 until nights.length()).mapNotNull { parseChanukah(nights.getJSONObject(it)) },
         )
       } catch (e: JSONException) {
         null
@@ -61,6 +77,17 @@ data class SavedTimes(
           startTime = json.optString("startTime"),
           endLabel = json.optString("endLabel"),
           endTime = json.optString("endTime"),
+          showUntil = showUntil,
+      )
+    }
+
+    private fun parseChanukah(json: JSONObject): SavedChanukah? {
+      val showFrom = parseWallClock(json.optString("showFrom")) ?: return null
+      val showUntil = parseWallClock(json.optString("showUntil")) ?: return null
+      return SavedChanukah(
+          title = json.optString("title"),
+          time = json.optString("time"),
+          showFrom = showFrom,
           showUntil = showUntil,
       )
     }

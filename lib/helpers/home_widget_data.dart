@@ -31,6 +31,12 @@ abstract final class HomeWidgetKeys {
   /// time zone.
   static const showUntil = 'showUntil';
 
+  /// The Chanukah candle lighting, shown on its own day together with the
+  /// item. Each has [title], [time], [showFrom] and [showUntil].
+  static const chanukah = 'chanukah';
+  static const time = 'time';
+  static const showFrom = 'showFrom';
+
   /// What Siri says: one list for each question, soonest first.
   static const shabbatAnswers = 'shabbatAnswers';
   static const holidayAnswers = 'holidayAnswers';
@@ -119,6 +125,19 @@ Map<String, Object>? homeWidgetData({
     };
   }
 
+  /// Shown from midnight to midnight of the day the candles are lit.
+  Map<String, String> chanukahFor(ChanukahLighting c) {
+    final from = DateTime(c.time.year, c.time.month, c.time.day);
+    return {
+      HomeWidgetKeys.title: c.title,
+      HomeWidgetKeys.time: time.format(c.time),
+      HomeWidgetKeys.showFrom: stamp.format(from),
+      HomeWidgetKeys.showUntil: stamp.format(
+        DateTime(from.year, from.month, from.day + 1),
+      ),
+    };
+  }
+
   List<Map<String, String>> answersFor(List<UpcomingTime> list) =>
       list.where((t) => t.end.isAfter(now)).map(answerFor).toList();
 
@@ -127,6 +146,7 @@ Map<String, Object>? homeWidgetData({
     HomeWidgetKeys.language: l.localeName,
     HomeWidgetKeys.staleText: l.widgetOpenAppToUpdate,
     HomeWidgetKeys.items: shown.map(itemFor).toList(),
+    HomeWidgetKeys.chanukah: times.chanukah.map(chanukahFor).toList(),
     HomeWidgetKeys.shabbatAnswers: answersFor(times.shabbatot),
     HomeWidgetKeys.holidayAnswers: answersFor(times.holidays),
     HomeWidgetKeys.fastAnswers: answersFor(times.fasts),

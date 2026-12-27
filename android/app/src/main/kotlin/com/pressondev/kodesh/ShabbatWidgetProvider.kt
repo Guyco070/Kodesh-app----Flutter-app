@@ -77,7 +77,8 @@ class ShabbatWidgetProvider : HomeWidgetProvider() {
       )
     }
 
-    val item = saved?.next(Date())
+    val now = Date()
+    val item = saved?.next(now)
     if (saved == null || item == null) {
       views.setTextViewText(R.id.widget_title, context.getString(R.string.shabbat_widget_name))
       views.setTextViewText(R.id.widget_city, saved?.city.orEmpty())
@@ -91,7 +92,14 @@ class ShabbatWidgetProvider : HomeWidgetProvider() {
     }
 
     views.setTextViewText(R.id.widget_title, item.title)
-    views.setTextViewText(R.id.widget_city, "${saved.city} · ${item.date}")
+    // On Chanukah the day's candle lighting takes the line of the city and date.
+    val chanukah = saved.chanukah(now)
+    if (chanukah != null) {
+      views.setTextViewText(R.id.widget_city, "🕎 ${chanukah.title} · ${chanukah.time}")
+      views.setTextColor(R.id.widget_city, CHANUKAH_COLOR)
+    } else {
+      views.setTextViewText(R.id.widget_city, "${saved.city} · ${item.date}")
+    }
     views.setTextViewText(R.id.widget_start_label, item.startLabel)
     views.setTextViewText(R.id.widget_start_time, item.startTime)
     views.setTextViewText(R.id.widget_end_label, item.endLabel)
@@ -103,5 +111,8 @@ class ShabbatWidgetProvider : HomeWidgetProvider() {
 
   private companion object {
     const val WIDE_MIN_WIDTH_DP = 200
+
+    /** The same gold as the candle lighting label. */
+    const val CHANUKAH_COLOR = 0xFFFFD98A.toInt()
   }
 }

@@ -13,6 +13,7 @@ struct SavedTimes: Decodable {
   let language: String
   let staleText: String
   let items: [SavedItem]
+  let chanukah: [SavedChanukah]
   let shabbatAnswers: [SavedAnswer]
   let holidayAnswers: [SavedAnswer]
   let fastAnswers: [SavedAnswer]
@@ -22,6 +23,11 @@ struct SavedTimes: Decodable {
   /// The item to show at `now`: the current one until it is over, then the next.
   func next(at now: Date) -> SavedItem? {
     items.first { $0.showUntil > now }
+  }
+
+  /// The Chanukah candles of the day of `now`, if there are any.
+  func chanukah(at now: Date) -> SavedChanukah? {
+    chanukah.first { $0.showFrom <= now && $0.showUntil > now }
   }
 
   /// What the app saved last, or nil before the app has loaded any times.
@@ -58,6 +64,14 @@ struct SavedItem: Decodable {
   let startTime: String
   let endLabel: String
   let endTime: String
+  let showUntil: Date
+}
+
+/// One night's Chanukah candle lighting, shown on that day only.
+struct SavedChanukah: Decodable {
+  let title: String
+  let time: String
+  let showFrom: Date
   let showUntil: Date
 }
 

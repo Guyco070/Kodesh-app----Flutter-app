@@ -18,6 +18,7 @@ Map<String, Object>? _data(
   List<UpcomingTime> shabbatot = const [],
   List<UpcomingTime> holidays = const [],
   List<UpcomingTime> fasts = const [],
+  List<ChanukahLighting> chanukah = const [],
   String language = 'en',
   String city = 'Jerusalem',
 }) => homeWidgetData(
@@ -26,6 +27,7 @@ Map<String, Object>? _data(
     shabbatot: shabbatot,
     holidays: holidays,
     fasts: fasts,
+    chanukah: chanukah,
   ),
   now: now,
   cityName: city,
@@ -133,6 +135,28 @@ void main() {
       _answer(data, HomeWidgetKeys.fastAnswers)[HomeWidgetKeys.endText],
       contains('17:05'),
     );
+  });
+
+  test('shows the Chanukah candles only on the day they are lit', () {
+    final data = _data(
+      DateTime(2026, 12, 27),
+      blocks: [shabbat],
+      chanukah: [
+        ChanukahLighting(
+          title: 'Chanukah: 3 Candles',
+          time: DateTime(2026, 12, 31, 17, 1),
+        ),
+      ],
+    );
+    expect(data![HomeWidgetKeys.chanukah], [
+      {
+        HomeWidgetKeys.title: 'Chanukah: 3 Candles',
+        HomeWidgetKeys.time: '17:01',
+        HomeWidgetKeys.showFrom: '2026-12-31T00:00:00',
+        HomeWidgetKeys.showUntil: '2027-01-01T00:00:00',
+      },
+    ]);
+    expect(_items(data), hasLength(1));
   });
 
   test('has Yom Kippur once in the widget', () {

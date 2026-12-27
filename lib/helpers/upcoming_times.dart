@@ -112,11 +112,25 @@ UpcomingTimes upcomingTimes(List<dynamic> items) {
     shabbatot: shabbatot,
     holidays: holidays,
     fasts: fasts,
+    chanukah: [
+      for (final item in all)
+        if (_isChanukahLighting(item))
+          ChanukahLighting(
+            title: item['title'] as String,
+            time: _dateOf(item)!,
+          ),
+    ],
   );
 }
 
 DateTime? _dateOf(Map<String, dynamic> item) =>
     DateTime.tryParse(Events.getDateWithoutTime(item['date'] as String? ?? ''));
+
+/// The nights of Chanukah have a lighting time; the eighth day has only a date.
+bool _isChanukahLighting(Map<String, dynamic> item) =>
+    item['category'] == 'holiday' &&
+    (item['hebrew'] as String? ?? '').contains('חנוכה') &&
+    (item['date'] as String).contains('T');
 
 /// The public fasts. The Fast of the Firstborn (Ta'anit Bechorot) is left
 /// out: it is only for some, and would hide the candle lighting of Pesach.

@@ -11,6 +11,11 @@ struct ShabbatEntry: TimelineEntry {
 
   var item: SavedItem? { saved?.next(at: date) }
 
+  /// "🕎 Chanukah: 3 Candles · 17:01" on the day of the lighting.
+  var chanukahText: String? {
+    saved?.chanukah(at: date).map { "🕎 \($0.title) · \($0.time)" }
+  }
+
   var message: String {
     if let text = saved?.staleText, !text.isEmpty { return text }
     return SavedTimes.openAppText
@@ -26,13 +31,16 @@ struct ShabbatProvider: TimelineProvider {
     completion(ShabbatEntry(date: Date(), saved: SavedTimes.load()))
   }
 
-  /// One entry now and one at the end of each of the next items, when the
-  /// widget moves on. After the last one the system asks for a new timeline;
+  /// One entry now and one at each of the next changes: the end of an item, and
+  /// the start and end of each day of Chanukah. After the last one the system asks for a new timeline;
   /// the app also reloads it whenever it saves new times.
   func getTimeline(in context: Context, completion: @escaping (Timeline<ShabbatEntry>) -> Void) {
     let now = Date()
     let saved = SavedTimes.load()
-    let changes = (saved?.items ?? []).map(\.showUntil).filter { $0 > now }.sorted().prefix(12)
+    let moments =
+      (saved?.items ?? []).map(\.showUntil)
+      + (saved?.chanukah ?? []).flatMap { [$0.showFrom, $0.showUntil] }
+    let changes = Set(moments).filter { $0 > now }.sorted().prefix(12)
     let entries = ([now] + changes).map { ShabbatEntry(date: $0, saved: saved) }
     completion(Timeline(entries: entries, policy: changes.isEmpty ? .never : .atEnd))
   }
@@ -46,7 +54,9 @@ struct ShabbatWidgetView: View {
     Group {
       switch family {
       case .accessoryInline:
-        if let item = entry.item {
+        if let chanukahText = entry.chanukahText {
+          Text(chanukahText)
+        } else if let item = entry.item {
           Text(
             item.isFast
               ? "⏳ \(item.startTime)  🍽 \(item.endTime)"
@@ -57,7 +67,7 @@ struct ShabbatWidgetView: View {
       case .accessoryRectangular:
         if let item = entry.item {
           VStack(alignment: .leading, spacing: 2) {
-            Text(item.title).font(.headline).lineLimit(1)
+            Text(entry.chanukahText ?? item.title).font(.headline).lineLimit(1)
             Text("\(item.startLabel) \(item.startTime)").lineLimit(1)
             Text("\(item.endLabel) \(item.endTime)").lineLimit(1)
           }
@@ -92,8 +102,13 @@ struct HomeScreenView: View {
     if let saved = entry.saved, let item = entry.item {
       VStack(alignment: .leading, spacing: 4) {
         Text(item.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
-        Text("\(saved.city) · \(item.date)")
-          .font(.caption).opacity(0.8).lineLimit(1).minimumScaleFactor(0.8)
+        // On Chanukah the day's candle lighting takes the line of the city and date.
+        if let chanukahText = entry.chanukahText {
+          Text(chanukahText).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
+        } else {
+          Text("\(saved.city) · \(item.date)")
+            .font(.caption).opacity(0.8).lineLimit(1).minimumScaleFactor(0.8)
+        }
         Spacer(minLength: 0)
         TimeRow(
           symbol: item.isFast ? "hourglass" : "flame.fill",
