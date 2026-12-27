@@ -24,8 +24,11 @@ Date: 2026-12-26, updated 2026-12-27
 
 ## Which days
 
-- Shabbat, and holidays with candle lighting and havdalah. Chanukah and Purim have no
-  start and end, so they stay in the app only.
+- Shabbat, and holidays with candle lighting and havdalah. Purim has no
+  start and end, so it stays in the app only.
+- On each day of Chanukah, from midnight to midnight, the widget shows which candle it is
+  and the lighting time, in place of the city and date. The next Shabbat, holiday or fast
+  stays below it.
 - A Shabbat next to a holiday, or a two-day holiday, is one item in the widget, from the
   first candle lighting to havdalah, with both dates. Siri answers for Shabbat and for
   the holiday separately.
