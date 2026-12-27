@@ -1,5 +1,9 @@
-/* Siri phrases in Russian; ${applicationName} is the app's name. */
+/* Siri phrases (ShabbatIntents.swift); ${applicationName} is the app's name. */
 "When does Shabbat start in ${applicationName}" = "Когда начинается Шаббат в ${applicationName}";
+"When does Shabbat begin in ${applicationName}" = "Когда начало Шаббата в ${applicationName}";
+"Shabbat start time in ${applicationName}" = "Время начала Шаббата в ${applicationName}";
 "Candle lighting time in ${applicationName}" = "Время зажигания свечей в ${applicationName}";
 "When does Shabbat end in ${applicationName}" = "Когда заканчивается Шаббат в ${applicationName}";
+"When is Shabbat over in ${applicationName}" = "Когда конец Шаббата в ${applicationName}";
+"Shabbat end time in ${applicationName}" = "Время окончания Шаббата в ${applicationName}";
 "Havdalah time in ${applicationName}" = "Время Авдалы в ${applicationName}";

@@ -1,0 +1,5 @@
+/* Names of the actions in the Shortcuts app (ShabbatIntents.swift). */
+"Shabbat start time" = "זמן כניסת שבת";
+"Shabbat end time" = "זמן יציאת שבת";
+"Says when candle lighting is this Shabbat." = "אומר מתי הדלקת הנרות בשבת הקרובה.";
+"Says when havdalah is this Shabbat." = "אומר מתי ההבדלה בשבת הקרובה.";

@@ -1,7 +1,7 @@
 import AppIntents
 
 // Siri and Shortcuts: "When does Shabbat start / end", answered from the
-// times the app saved last (see KodeshShared.swift), without opening the app.
+// times the app saved for the coming weeks (see KodeshShared.swift), without opening the app.
 
 @available(iOS 16.0, *)
 struct ShabbatStartIntent: AppIntent {
@@ -28,16 +28,16 @@ struct ShabbatEndIntent: AppIntent {
 @available(iOS 16.0, *)
 enum ShabbatAnswer {
   static func text(entry: Bool) -> String {
-    guard let saved = SavedShabbat.load() else { return SavedShabbat.openAppText }
-    if saved.isOver() {
-      return saved.staleText.isEmpty ? SavedShabbat.openAppText : saved.staleText
-    }
-    return entry ? saved.siriEntry : saved.siriExit
+    guard let saved = SavedShabbatot.load() else { return SavedShabbatot.openAppText }
+    let now = Date()
+    let answer = entry ? saved.nextToStart(at: now)?.siriEntry : saved.next(at: now)?.siriExit
+    if let answer { return answer }
+    return saved.staleText.isEmpty ? SavedShabbatot.openAppText : saved.staleText
   }
 }
 
-/// Every phrase must contain the app's name. The Hebrew, Spanish and Russian
-/// phrases are in AppShortcuts.strings of each language (see docs).
+/// Apple requires the app's name in every phrase. The Hebrew, Spanish and
+/// Russian phrases are in each language's AppShortcuts.strings; change both together.
 @available(iOS 16.0, *)
 struct KodeshShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
@@ -45,18 +45,22 @@ struct KodeshShortcuts: AppShortcutsProvider {
       intent: ShabbatStartIntent(),
       phrases: [
         "When does Shabbat start in \(.applicationName)",
+        "When does Shabbat begin in \(.applicationName)",
+        "Shabbat start time in \(.applicationName)",
         "Candle lighting time in \(.applicationName)",
       ],
-      shortTitle: "Shabbat start",
+      shortTitle: "Shabbat start time",
       systemImageName: "flame"
     )
     AppShortcut(
       intent: ShabbatEndIntent(),
       phrases: [
         "When does Shabbat end in \(.applicationName)",
+        "When is Shabbat over in \(.applicationName)",
+        "Shabbat end time in \(.applicationName)",
         "Havdalah time in \(.applicationName)",
       ],
-      shortTitle: "Shabbat end",
+      shortTitle: "Shabbat end time",
       systemImageName: "moon.stars"
     )
   }

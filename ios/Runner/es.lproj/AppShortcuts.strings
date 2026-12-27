@@ -1,5 +1,9 @@
-/* Siri phrases in Spanish; ${applicationName} is the app's name. */
+/* Siri phrases (ShabbatIntents.swift); ${applicationName} is the app's name. */
 "When does Shabbat start in ${applicationName}" = "Cuándo empieza Shabat en ${applicationName}";
-"Candle lighting time in ${applicationName}" = "Hora de encendido de velas en ${applicationName}";
+"When does Shabbat begin in ${applicationName}" = "Cuándo comienza Shabat en ${applicationName}";
+"Shabbat start time in ${applicationName}" = "Hora de inicio de Shabat en ${applicationName}";
+"Candle lighting time in ${applicationName}" = "Hora de encender las velas en ${applicationName}";
 "When does Shabbat end in ${applicationName}" = "Cuándo termina Shabat en ${applicationName}";
+"When is Shabbat over in ${applicationName}" = "Cuándo acaba Shabat en ${applicationName}";
+"Shabbat end time in ${applicationName}" = "Hora de fin de Shabat en ${applicationName}";
 "Havdalah time in ${applicationName}" = "Hora de Havdalá en ${applicationName}";

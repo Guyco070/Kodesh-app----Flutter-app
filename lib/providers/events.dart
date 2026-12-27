@@ -374,7 +374,7 @@ class Events with ChangeNotifier {
         _lastEventsFetch = DateTime.now();
         _cacheEventsItems(items, lang: lang);
         notifyListeners();
-        _saveWidgetShabbat(lang);
+        _refreshHomeWidget(lang);
         fetchAndSetHebrewDatesProducts();
         _populateFastTimes(_eventsItems!);
         return _eventsItems;
@@ -402,17 +402,10 @@ class Events with ChangeNotifier {
     }
   }
 
-  /// Hands the upcoming Shabbat to the home-screen widgets and Siri, when
-  /// the shown week starts today (a week picked in the future is not "next").
-  void _saveWidgetShabbat(String langCode) {
-    final now = DateTime.now();
-    final isThisWeek =
-        startDate.year == now.year &&
-        startDate.month == now.month &&
-        startDate.day == now.day;
-    if (!isThisWeek || _eventsItems == null) return;
-    HomeWidgetService.saveShabbat(
-      events: _eventsItems!,
+  /// Updates the home-screen widgets and Siri for the chosen city.
+  void _refreshHomeWidget(String langCode) {
+    HomeWidgetService.refresh(
+      cityCode: city,
       cityName: cityLabel(city, langCode, cities),
       languageCode: langCode,
     );

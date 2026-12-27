@@ -2,31 +2,38 @@ import SwiftUI
 import WidgetKit
 
 // Home Screen, Lock Screen and (iOS 26) CarPlay widget with the next
-// Shabbat's candle lighting and havdalah, from the times the app saved last.
+// Shabbat's candle lighting and havdalah, from the times the app saved for
+// the coming weeks.
 
 struct ShabbatEntry: TimelineEntry {
   let date: Date
-  let shabbat: SavedShabbat?
+  let saved: SavedShabbatot?
+
+  var shabbat: SavedShabbat? { saved?.next(at: date) }
+
+  var message: String {
+    if let text = saved?.staleText, !text.isEmpty { return text }
+    return SavedShabbatot.openAppText
+  }
 }
 
 struct ShabbatProvider: TimelineProvider {
   func placeholder(in context: Context) -> ShabbatEntry {
-    ShabbatEntry(date: Date(), shabbat: nil)
+    ShabbatEntry(date: Date(), saved: nil)
   }
 
   func getSnapshot(in context: Context, completion: @escaping (ShabbatEntry) -> Void) {
-    completion(ShabbatEntry(date: Date(), shabbat: SavedShabbat.load()))
+    completion(ShabbatEntry(date: Date(), saved: SavedShabbatot.load()))
   }
 
-  /// One entry now and one at havdalah, when the widget switches to
-  /// "open the app". The app reloads the timeline whenever it saves new times.
+  /// One entry now and one at each saved havdalah, when the widget moves on to
+  /// the next Shabbat (or to "open the app" after the last one). The app
+  /// reloads the timeline whenever it saves new times.
   func getTimeline(in context: Context, completion: @escaping (Timeline<ShabbatEntry>) -> Void) {
     let now = Date()
-    let saved = SavedShabbat.load()
-    var entries = [ShabbatEntry(date: now, shabbat: saved)]
-    if let havdalah = saved?.havdalahAt, havdalah > now {
-      entries.append(ShabbatEntry(date: havdalah, shabbat: saved))
-    }
+    let saved = SavedShabbatot.load()
+    let changes = (saved?.shabbatot ?? []).map(\.havdalahAt).filter { $0 > now }
+    let entries = ([now] + changes).map { ShabbatEntry(date: $0, saved: saved) }
     completion(Timeline(entries: entries, policy: .never))
   }
 }
@@ -35,43 +42,38 @@ struct ShabbatWidgetView: View {
   @Environment(\.widgetFamily) private var family
   let entry: ShabbatEntry
 
-  private var shabbat: SavedShabbat? {
-    guard let saved = entry.shabbat, !saved.isOver(at: entry.date) else { return nil }
-    return saved
-  }
-
-  private var message: String {
-    if let saved = entry.shabbat, !saved.staleText.isEmpty { return saved.staleText }
-    return SavedShabbat.openAppText
-  }
-
   var body: some View {
     Group {
       switch family {
       case .accessoryInline:
-        if let s = shabbat {
-          Text("🕯 \(s.candlesTime)  ✨ \(s.havdalahTime)")
+        if let shabbat = entry.shabbat {
+          Text("🕯 \(shabbat.candlesTime)  ✨ \(shabbat.havdalahTime)")
         } else {
-          Text(message)
+          Text(entry.message)
         }
       case .accessoryRectangular:
-        if let s = shabbat {
+        if let saved = entry.saved, let shabbat = entry.shabbat {
           VStack(alignment: .leading, spacing: 2) {
-            Text(s.title).font(.headline).lineLimit(1)
-            Text("\(s.candlesLabel) \(s.candlesTime)").lineLimit(1)
-            Text("\(s.havdalahLabel) \(s.havdalahTime)").lineLimit(1)
+            Text(shabbat.title).font(.headline).lineLimit(1)
+            Text("\(saved.candlesLabel) \(shabbat.candlesTime)").lineLimit(1)
+            Text("\(saved.havdalahLabel) \(shabbat.havdalahTime)").lineLimit(1)
           }
+          .minimumScaleFactor(0.8)
         } else {
-          Text(message).font(.caption)
+          Text(entry.message).font(.caption)
         }
       default:
-        HomeScreenView(shabbat: shabbat, message: message)
+        HomeScreenView(entry: entry).modifier(TextOnBackground())
       }
     }
-    .environment(\.layoutDirection, (entry.shabbat?.isRightToLeft ?? false) ? .rightToLeft : .leftToRight)
+    .environment(
+      \.layoutDirection, (entry.saved?.isRightToLeft ?? false) ? .rightToLeft : .leftToRight
+    )
     .widgetBackground(
       LinearGradient(
-        colors: [Color(red: 0.04, green: 0.17, blue: 0.44), Color(red: 0.11, green: 0.09, blue: 0.25)],
+        colors: [
+          Color(red: 0.04, green: 0.17, blue: 0.44), Color(red: 0.11, green: 0.09, blue: 0.25),
+        ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
       )
@@ -79,41 +81,63 @@ struct ShabbatWidgetView: View {
   }
 }
 
-/// The small and medium layout (also what CarPlay shows).
+/// The small and medium layout. CarPlay shows the small one.
 struct HomeScreenView: View {
-  let shabbat: SavedShabbat?
-  let message: String
+  let entry: ShabbatEntry
 
   var body: some View {
-    if let s = shabbat {
-      VStack(alignment: .leading, spacing: 6) {
-        Text(s.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
-        Text(s.city).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+    if let saved = entry.saved, let shabbat = entry.shabbat {
+      VStack(alignment: .leading, spacing: 4) {
+        Text(shabbat.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+        Text("\(saved.city) · \(shabbat.date)")
+          .font(.caption).opacity(0.8).lineLimit(1).minimumScaleFactor(0.8)
         Spacer(minLength: 0)
-        TimeRow(label: s.candlesLabel, time: s.candlesTime, color: Color(red: 1, green: 0.85, blue: 0.54))
-        TimeRow(label: s.havdalahLabel, time: s.havdalahTime, color: Color(red: 0.61, green: 0.76, blue: 1))
+        TimeRow(symbol: "flame.fill", label: saved.candlesLabel, time: shabbat.candlesTime)
+        TimeRow(symbol: "moon.stars.fill", label: saved.havdalahLabel, time: shabbat.havdalahTime)
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-      .foregroundStyle(.white)
     } else {
-      Text(message)
+      Text(entry.message)
         .font(.subheadline)
-        .foregroundStyle(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
   }
 }
 
 struct TimeRow: View {
+  let symbol: String
   let label: String
   let time: String
-  let color: Color
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 0) {
-      Text(label).font(.caption2).foregroundStyle(color).lineLimit(1)
-      Text(time).font(.title2.weight(.bold)).monospacedDigit()
+    HStack(spacing: 6) {
+      Image(systemName: symbol).font(.caption).frame(width: 16).accessibilityHidden(true)
+      Text(label).font(.caption).opacity(0.85).lineLimit(1).minimumScaleFactor(0.6)
+      Spacer(minLength: 2)
+      Text(time).font(.title3.weight(.bold)).monospacedDigit().lineLimit(1).layoutPriority(1)
     }
+    .accessibilityElement(children: .combine)
+  }
+}
+
+/// White on the widget's own background; the system's text color where the
+/// system removes that background (StandBy, CarPlay).
+struct TextOnBackground: ViewModifier {
+  func body(content: Content) -> some View {
+    if #available(iOS 17.0, *) {
+      content.modifier(TextOnRemovableBackground())
+    } else {
+      content.foregroundStyle(.white)
+    }
+  }
+}
+
+@available(iOS 17.0, *)
+struct TextOnRemovableBackground: ViewModifier {
+  @Environment(\.showsWidgetContainerBackground) private var showsBackground
+
+  func body(content: Content) -> some View {
+    content.foregroundStyle(showsBackground ? Color.white : Color.primary)
   }
 }
 
