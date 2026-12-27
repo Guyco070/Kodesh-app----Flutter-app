@@ -7,9 +7,13 @@ import 'package:kodesh_app/models/info_page_section.dart';
 class SitePagesContent {
   SitePagesContent._();
 
-  /// Date the accessibility statement and privacy policy were last reviewed.
+  /// Date the accessibility statement was last reviewed.
   static const String lastUpdatedHe = '25 באוקטובר 2026';
   static const String lastUpdatedEn = 'October 25, 2026';
+
+  /// Date the privacy policy was last updated.
+  static const String privacyLastUpdatedHe = '27 בדצמבר 2026';
+  static const String privacyLastUpdatedEn = 'December 27, 2026';
 
   static List<InfoPageSection> about(String lang) =>
       _about[lang] ?? _about['en']!;
@@ -242,30 +246,54 @@ class SitePagesContent {
   static List<InfoPageSection> _privacyHe() => [
     const InfoPageSection(
       paragraphs: [
-        'פרטיותכם חשובה לנו. האתר פועל בלי הרשמה, בלי עוגיות מעקב ובלי כלי ניתוח או פרסום, ואין לנו שרת שאוסף עליכם מידע.',
+        'מדיניות זו חלה על אפליקציית קודש לאנדרואיד ול-iOS ועל אתר קודש. פרטיותכם חשובה לנו: אין צורך בהרשמה, אין כלי ניתוח, מעקב או פרסום, ואין לנו שרת שאוסף עליכם מידע.',
       ],
     ),
     const InfoPageSection(
       title: 'מה נשמר ואיפה',
       paragraphs: [
-        'ההעדפות שלכם, כמו שפה, עיר, אפשרויות תצוגה ורשימת המטלות לפני שבת, נשמרות רק בדפדפן שלכם (Local Storage). הן לא נשלחות אלינו, ואפשר למחוק אותן בכל עת על ידי ניקוי נתוני האתר בדפדפן.',
+        'ההעדפות שלכם, כמו שפה, עיר, אפשרויות תצוגה, הגדרות התזכורות ורשימת המטלות לפני שבת, נשמרות רק במכשיר שלכם: באחסון של האפליקציה, או באחסון המקומי של הדפדפן באתר. כדי שהזמנים יוצגו גם בלי חיבור לאינטרנט, נשמר במכשיר גם עותק של הזמנים האחרונים שהורדו. שום דבר מזה לא נשלח אלינו.',
+        'אפשר למחוק את המידע בכל עת: באפליקציה על ידי ניקוי נתוני האפליקציה או הסרתה, ובאתר על ידי ניקוי נתוני האתר בדפדפן.',
       ],
     ),
     const InfoPageSection(
       title: 'מיקום',
       paragraphs: [
-        'אם תבחרו להשתמש במיקום שלכם, הדפדפן יבקש את אישורכם. המיקום משמש רק כדי למצוא את העיר הקרובה ולחשב את הזמנים: הקואורדינטות נשלחות ל-OpenStreetMap Nominatim ול-Hebcal לצורך זה בלבד, ואינן נשמרות אצלנו. אפשר לבחור עיר מהרשימה בלי לשתף מיקום.',
+        'שימוש במיקום הוא אופציונלי ודורש את אישורכם. אפשר תמיד לבחור עיר מהרשימה בלי לשתף מיקום.',
+        '• באפליקציה: העיר הקרובה מחושבת במכשיר עצמו מתוך רשימת הערים המובנית. המיקום שלכם לא נשלח לשום שירות ולא נשמר.',
+        '• באתר: הקואורדינטות נשלחות ל-OpenStreetMap Nominatim כדי לזהות את העיר, ול-Hebcal כדי לחשב את הזמנים, לצורך זה בלבד. הן לא נשמרות אצלנו.',
+        'אפשר לבטל את הרשאת המיקום בכל עת בהגדרות המכשיר או הדפדפן.',
+      ],
+    ),
+    const InfoPageSection(
+      title: 'תזכורות',
+      paragraphs: [
+        'התזכורות (כניסת שבת, הדלקת נרות, תפילין וכו\') מתוזמנות ונשלחות על ידי המכשיר עצמו. אין שרת התראות, ולא נשלח עליכם מידע לצורך זה. אפשר לכבות את ההתראות בכל עת באפליקציה או בהגדרות המכשיר.',
+      ],
+    ),
+    const InfoPageSection(
+      title: 'מצפן',
+      paragraphs: [
+        'המצפן משתמש בחיישני הכיוון של המכשיר. הנתונים נקראים רק בזמן שמסך המצפן פתוח, ולא נשמרים ולא נשלחים.',
       ],
     ),
     const InfoPageSection(
       title: 'שירותים חיצוניים',
       paragraphs: [
-        'כדי להציג את התוכן, הדפדפן שלכם פונה ישירות לשירותים הבאים, שכל אחד מהם פועל לפי מדיניות הפרטיות שלו:',
-        '• Hebcal.com – זמני שבת, חגים וזמני היום.',
+        'כדי להציג את התוכן, האפליקציה והאתר פונים ישירות לשירותים הבאים, שכל אחד מהם פועל לפי מדיניות הפרטיות שלו. כמו בכל פנייה באינטרנט, השירותים האלה רואים את כתובת ה-IP שלכם.',
+        '• Hebcal.com – זמני שבת, חגים וזמני היום, לפי העיר שבחרתם.',
         '• Sefaria.org – הדף היומי.',
-        '• OpenStreetMap Nominatim – זיהוי עיר לפי מיקום (רק אם בחרתם בכך).',
+        '• OpenStreetMap Nominatim – זיהוי עיר לפי מיקום, באתר בלבד ורק אם בחרתם בכך.',
+        '• בדיקת חיבור לאינטרנט (באפליקציה) – לפני הורדת הזמנים האפליקציה בודקת שיש חיבור, בפנייה קצרה לשירותים של Cloudflare (one.one.one.one), icanhazip.com, Google ו-Apple. לא נשלח בה שום מידע עליכם.',
         '• Google (gstatic.com) – רכיבי תצוגה וגופנים שהאתר טוען.',
         '• ספק האחסון של האתר – עשוי לרשום ביומני השרת פרטים טכניים כמו כתובת IP וסוג הדפדפן.',
+        '• Google Play ו-App Store – הורדת האפליקציה ועדכוניה כפופים למדיניות הפרטיות של החנות.',
+      ],
+    ),
+    const InfoPageSection(
+      title: 'ילדים',
+      paragraphs: [
+        'האפליקציה והאתר לא אוספים מידע אישי מאף משתמש, כולל ילדים.',
       ],
     ),
     InfoPageSection(
@@ -276,37 +304,61 @@ class SitePagesContent {
       ],
     ),
     const InfoPageSection(
-      paragraphs: ['מדיניות הפרטיות עודכנה לאחרונה: $lastUpdatedHe.'],
+      paragraphs: ['מדיניות הפרטיות עודכנה לאחרונה: $privacyLastUpdatedHe.'],
     ),
   ];
 
   static List<InfoPageSection> _privacyEn() => [
     const InfoPageSection(
       paragraphs: [
-        'Your privacy matters to us. The site works without registration, tracking cookies, analytics or advertising tools, and we have no server that collects information about you.',
+        'This policy covers the Kodesh app for Android and iOS and the Kodesh website. Your privacy matters to us: there is no registration, no analytics, tracking or advertising tools, and we have no server that collects information about you.',
       ],
     ),
     const InfoPageSection(
       title: 'What is stored and where',
       paragraphs: [
-        'Your preferences, such as language, city, display options and your pre-Shabbat task list, are stored only in your browser (Local Storage). They are not sent to us, and you can delete them at any time by clearing this site\'s data in your browser.',
+        'Your preferences, such as language, city, display options, reminder settings and your pre-Shabbat task list, are stored only on your device: in the app\'s storage, or in your browser\'s local storage on the website. So that times still show without an internet connection, a copy of the most recently downloaded times is also kept on the device. None of this is sent to us.',
+        'You can delete this information at any time: in the app by clearing its data or uninstalling it, and on the website by clearing the site\'s data in your browser.',
       ],
     ),
     const InfoPageSection(
       title: 'Location',
       paragraphs: [
-        'If you choose to use your location, your browser will ask for permission. Your location is used only to find the nearest city and calculate times: the coordinates are sent to OpenStreetMap Nominatim and Hebcal for that purpose only and are not stored by us. You can pick a city from the list instead of sharing your location.',
+        'Using your location is optional and needs your permission. You can always pick a city from the list instead.',
+        '• In the app: the nearest city is worked out on your device from the built-in city list. Your location is not sent to any service and is not stored.',
+        '• On the website: the coordinates are sent to OpenStreetMap Nominatim to find your city and to Hebcal to calculate times, for that purpose only. They are not stored by us.',
+        'You can turn off location access at any time in your device or browser settings.',
+      ],
+    ),
+    const InfoPageSection(
+      title: 'Reminders',
+      paragraphs: [
+        'Reminders (Shabbat start, candle lighting, tefillin and so on) are scheduled and shown by your device itself. There is no notification server, and no information about you is sent for them. You can turn notifications off at any time in the app or in your device settings.',
+      ],
+    ),
+    const InfoPageSection(
+      title: 'Compass',
+      paragraphs: [
+        'The compass uses your device\'s orientation sensors. The readings are used only while the compass screen is open and are neither stored nor sent anywhere.',
       ],
     ),
     const InfoPageSection(
       title: 'External services',
       paragraphs: [
-        'To show its content, your browser contacts the following services directly. Each has its own privacy policy:',
-        '• Hebcal.com – Shabbat, holiday and daily times.',
+        'To show its content, the app and the website contact the following services directly. Each has its own privacy policy. As with any internet request, these services see your IP address.',
+        '• Hebcal.com – Shabbat, holiday and daily times for the city you chose.',
         '• Sefaria.org – Daf Yomi.',
-        '• OpenStreetMap Nominatim – finding your city from your location (only if you choose to).',
-        '• Google (gstatic.com) – display components and fonts the site loads.',
-        '• The site\'s hosting provider – may record technical details such as IP address and browser type in server logs.',
+        '• OpenStreetMap Nominatim – finding your city from your location, on the website only and only if you choose to.',
+        '• Internet connection check (in the app) – before downloading times, the app checks that it is online with a short request to Cloudflare (one.one.one.one), icanhazip.com, Google and Apple. No information about you is sent.',
+        '• Google (gstatic.com) – display components and fonts the website loads.',
+        '• The website\'s hosting provider – may record technical details such as IP address and browser type in server logs.',
+        '• Google Play and the App Store – downloading the app and its updates is subject to the store\'s privacy policy.',
+      ],
+    ),
+    const InfoPageSection(
+      title: 'Children',
+      paragraphs: [
+        'The app and the website do not collect personal information from anyone, including children.',
       ],
     ),
     InfoPageSection(
@@ -317,7 +369,7 @@ class SitePagesContent {
       ],
     ),
     const InfoPageSection(
-      paragraphs: ['This policy was last updated on $lastUpdatedEn.'],
+      paragraphs: ['This policy was last updated on $privacyLastUpdatedEn.'],
     ),
   ];
 }
