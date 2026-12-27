@@ -4,10 +4,10 @@ Date: 2026-12-26, updated 2026-12-27
 
 ## Goal
 
-- A home-screen widget on Android and iPhone with the coming Shabbat's candle
-  lighting and havdalah, the parasha, the city and the date.
+- A home-screen widget on Android and iPhone with the start and end of the coming
+  Shabbat, holiday or fast, its name, the city and the date.
 - The same widget on the car screen: CarPlay (iOS 26) and Android Auto.
-- Ask Siri when Shabbat starts or ends and hear the answer without opening the app.
+- Ask Siri when Shabbat, the holiday or the fast starts or ends and hear the answer without opening the app.
 
 ## Limits set by the platforms
 
@@ -21,27 +21,41 @@ Date: 2026-12-26, updated 2026-12-27
   ("מתי כניסת שבת בקודש"). Without the name, the user makes a shortcut in the
   Shortcuts app from the action "זמן כניסת שבת" and names it "מתי כניסת שבת".
 - **Voice on Android:** no supported way for an app to answer a custom spoken question.
-- **Holidays:** only Shabbat for now. A Shabbat of Chol HaMoed or Yom Tov is included.
+
+## Which days
+
+- Shabbat, and holidays with candle lighting and havdalah. Chanukah and Purim have no
+  start and end, so they stay in the app only.
+- A Shabbat next to a holiday, or a two-day holiday, is one item in the widget, from the
+  first candle lighting to havdalah, with both dates. Siri answers for Shabbat and for
+  the holiday separately.
+- Fasts from Hebcal: the minor fasts from dawn, Tisha B'Av from the evening before. Yom
+  Kippur is a holiday in the widget and answers both the holiday and the fast question.
+- Ta'anit Bechorot is left out: it is only for the firstborn and would hide the candle
+  lighting of Pesach.
+- When a fast runs into Shabbat (10 Tevet on a Friday), the widget moves on to Shabbat
+  when the fast begins. Siri still says when the fast ends.
 
 ## Data flow
 
 1. After every successful events fetch, `Events` calls `HomeWidgetService.refresh()`.
-   Once a day, or when the city or the language changes, it fetches the next 12 weeks
+   Once a day, or when the city or the language changes, it fetches the next 40 weeks
+   (the longest time between two holidays is about half a year)
    from Hebcal's `/hebcal` API (`M=on` gives the same times as `/shabbat`).
-2. `upcomingShabbatot()` pairs each Friday candle lighting with the havdalah after it.
-   `shabbatWidgetData()` turns them into JSON with ready-made text in the app's language.
-3. `home_widget` saves the JSON under one key, `kodesh_shabbatot` (Android
+2. `upcomingTimes()` reads the Shabbatot, holidays and fasts.
+   `homeWidgetData()` turns them into JSON with ready-made text in the app's language.
+3. `home_widget` saves the JSON under one key, `kodesh_times` (Android
    SharedPreferences; iOS App Group `group.com.pressondev.kodesh`), and redraws the widgets.
-4. `SavedShabbatot.kt` and `KodeshShared.swift` read it. The widgets move on to the next
-   Shabbat after havdalah by themselves. Only after 12 weeks without opening the app do
+4. `SavedTimes.kt` and `KodeshShared.swift` read it. The widgets move on to the
+   next item by themselves. Only after 40 weeks without opening the app do
    they ask the user to open it.
 
 ## Files
 
 | Platform | File |
 |---|---|
-| Flutter | `lib/helpers/upcoming_shabbatot.dart`, `lib/helpers/shabbat_widget_data.dart`, `lib/services/home_widget_service.dart`, hook in `lib/providers/events.dart` |
-| Android | `ShabbatWidgetProvider.kt`, `SavedShabbatot.kt`, `res/layout/shabbat_widget.xml` and `shabbat_widget_compact.xml`, `res/xml/shabbat_widget_info.xml` |
+| Flutter | `lib/models/upcoming_time.dart`, `lib/helpers/upcoming_times.dart`, `lib/helpers/home_widget_data.dart`, `lib/services/home_widget_service.dart`, hook in `lib/providers/events.dart` |
+| Android | `ShabbatWidgetProvider.kt`, `SavedTimes.kt`, `res/layout/shabbat_widget.xml` and `shabbat_widget_compact.xml`, `res/xml/shabbat_widget_info.xml` |
 | iOS widget | `ios/KodeshWidget/` (target `KodeshWidget`, iOS 16+) |
 | iOS shared | `ios/KodeshShared/KodeshShared.swift` (in both targets) |
 | Siri | `ios/Runner/ShabbatIntents.swift`, `ios/Runner/{he,es,ru}.lproj/` |
@@ -61,7 +75,7 @@ Android needs no setup.
 
 ## Testing
 
-- Unit: `test/unit/upcoming_shabbatot_test.dart`, `test/unit/shabbat_widget_data_test.dart`.
+- Unit: `test/unit/upcoming_times_test.dart`, `test/unit/home_widget_data_test.dart`.
 - `.github/workflows/native-build.yml` compiles both apps and checks that the widget and
   the Siri shortcuts are inside the iOS app.
 - On devices (not covered by CI): open the app once, add the widget, switch language and
