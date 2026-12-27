@@ -1,0 +1,2 @@
+// KodeshWidget target: only the version numbers from Flutter, no pods.
+#include? "Generated.xcconfig"
