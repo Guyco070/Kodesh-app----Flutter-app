@@ -7,3 +7,15 @@
 "When is Shabbat over in ${applicationName}" = "Когда конец Шаббата в ${applicationName}";
 "Shabbat end time in ${applicationName}" = "Время окончания Шаббата в ${applicationName}";
 "Havdalah time in ${applicationName}" = "Время Авдалы в ${applicationName}";
+"When does the holiday start in ${applicationName}" = "Когда начинается праздник в ${applicationName}";
+"When does the holiday begin in ${applicationName}" = "Когда начало праздника в ${applicationName}";
+"Holiday start time in ${applicationName}" = "Время начала праздника в ${applicationName}";
+"When does the holiday end in ${applicationName}" = "Когда заканчивается праздник в ${applicationName}";
+"When is the holiday over in ${applicationName}" = "Когда конец праздника в ${applicationName}";
+"Holiday end time in ${applicationName}" = "Время окончания праздника в ${applicationName}";
+"When does the fast start in ${applicationName}" = "Когда начинается пост в ${applicationName}";
+"When does the fast begin in ${applicationName}" = "Когда начало поста в ${applicationName}";
+"Fast start time in ${applicationName}" = "Время начала поста в ${applicationName}";
+"When does the fast end in ${applicationName}" = "Когда заканчивается пост в ${applicationName}";
+"When is the fast over in ${applicationName}" = "Когда конец поста в ${applicationName}";
+"Fast end time in ${applicationName}" = "Время окончания поста в ${applicationName}";

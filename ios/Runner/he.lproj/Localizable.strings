@@ -3,3 +3,11 @@
 "Shabbat end time" = "זמן יציאת שבת";
 "Says when candle lighting is this Shabbat." = "אומר מתי הדלקת הנרות בשבת הקרובה.";
 "Says when havdalah is this Shabbat." = "אומר מתי ההבדלה בשבת הקרובה.";
+"Holiday start time" = "זמן כניסת החג";
+"Holiday end time" = "זמן יציאת החג";
+"Fast start time" = "זמן תחילת הצום";
+"Fast end time" = "זמן סיום הצום";
+"Says when the next holiday begins." = "אומר מתי נכנס החג הקרוב.";
+"Says when the holiday ends." = "אומר מתי יוצא החג.";
+"Says when the next fast begins." = "אומר מתי מתחיל הצום הקרוב.";
+"Says when the fast ends." = "אומר מתי נגמר הצום.";

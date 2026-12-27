@@ -304,5 +304,9 @@
     "dataSourcesSefaria": "Расписание Даф Йоми предоставлено Sefaria (sefaria.org)",
     "widgetOpenAppToUpdate": "Откройте Kodesh, чтобы обновить время",
     "siriShabbatEntry": "Шаббат начинается в городе {city}: {day}, в {time}.",
-    "siriShabbatExit": "Шаббат заканчивается в городе {city}: {day}, в {time}."
+    "siriShabbatExit": "Шаббат заканчивается в городе {city}: {day}, в {time}.",
+    "siriHolidayEntry": "{name}: начало в городе {city}: {day}, в {time}.",
+    "siriHolidayExit": "{name}: окончание в городе {city}: {day}, в {time}.",
+    "siriFastStart": "{name}: пост начинается в городе {city}: {day}, в {time}.",
+    "siriFastEnd": "{name}: пост заканчивается в городе {city}: {day}, в {time}."
 }

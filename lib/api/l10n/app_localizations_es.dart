@@ -662,4 +662,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String siriShabbatExit(String city, String day, String time) {
     return 'Shabat termina en $city el $day a las $time.';
   }
+
+  @override
+  String siriHolidayEntry(String name, String city, String day, String time) {
+    return '$name comienza en $city el $day a las $time.';
+  }
+
+  @override
+  String siriHolidayExit(String name, String city, String day, String time) {
+    return '$name termina en $city el $day a las $time.';
+  }
+
+  @override
+  String siriFastStart(String name, String city, String day, String time) {
+    return '$name: el ayuno comienza en $city el $day a las $time.';
+  }
+
+  @override
+  String siriFastEnd(String name, String city, String day, String time) {
+    return '$name: el ayuno termina en $city el $day a las $time.';
+  }
 }

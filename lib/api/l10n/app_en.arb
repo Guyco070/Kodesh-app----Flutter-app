@@ -607,5 +607,13 @@
     "siriShabbatEntry": "Shabbat begins in {city} on {day} at {time}.",
     "@siriShabbatEntry": {"description": "Siri's spoken answer for when Shabbat begins; day is a weekday and date, time is HH:mm", "placeholders": {"city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}},
     "siriShabbatExit": "Shabbat ends in {city} on {day} at {time}.",
-    "@siriShabbatExit": {"description": "Siri's spoken answer for when Shabbat ends; day is a weekday and date, time is HH:mm", "placeholders": {"city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}}
+    "@siriShabbatExit": {"description": "Siri's spoken answer for when Shabbat ends; day is a weekday and date, time is HH:mm", "placeholders": {"city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}},
+    "siriHolidayEntry": "{name} begins in {city} on {day} at {time}.",
+    "@siriHolidayEntry": {"description": "Siri's spoken answer for when a holiday begins; day is a weekday and date, time is HH:mm", "placeholders": {"name": {"type": "String"}, "city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}},
+    "siriHolidayExit": "{name} ends in {city} on {day} at {time}.",
+    "@siriHolidayExit": {"description": "Siri's spoken answer for when a holiday ends; day is a weekday and date, time is HH:mm", "placeholders": {"name": {"type": "String"}, "city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}},
+    "siriFastStart": "{name}: the fast begins in {city} on {day} at {time}.",
+    "@siriFastStart": {"description": "Siri's spoken answer for when a fast begins; day is a weekday and date, time is HH:mm", "placeholders": {"name": {"type": "String"}, "city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}},
+    "siriFastEnd": "{name}: the fast ends in {city} on {day} at {time}.",
+    "@siriFastEnd": {"description": "Siri's spoken answer for when a fast ends; day is a weekday and date, time is HH:mm", "placeholders": {"name": {"type": "String"}, "city": {"type": "String"}, "day": {"type": "String"}, "time": {"type": "String"}}}
 }

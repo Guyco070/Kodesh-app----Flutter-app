@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- updatePeriodMillis: redraw every 30 minutes (the shortest the system
-     allows) so the widget moves on to the next Shabbat after havdalah.
+     allows) so the widget moves on when an item is over.
      Two cells wide by default: Android Auto marks large widgets as too big. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/shabbat_widget_description"

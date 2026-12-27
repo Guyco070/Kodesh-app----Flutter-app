@@ -1,7 +1,8 @@
 import AppIntents
 
-// Siri and Shortcuts: "When does Shabbat start / end", answered from the
-// times the app saved for the coming weeks (see KodeshShared.swift), without opening the app.
+// Siri and Shortcuts: "When does Shabbat / the holiday / the fast start / end",
+// answered from the times the app saved for the coming weeks (see
+// KodeshShared.swift), without opening the app.
 
 @available(iOS 16.0, *)
 struct ShabbatStartIntent: AppIntent {
@@ -10,7 +11,7 @@ struct ShabbatStartIntent: AppIntent {
   static var openAppWhenRun = false
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
-    .result(dialog: IntentDialog(stringLiteral: ShabbatAnswer.text(entry: true)))
+    .result(dialog: IntentDialog(stringLiteral: SiriAnswer.start(\.shabbatAnswers)))
   }
 }
 
@@ -21,18 +22,70 @@ struct ShabbatEndIntent: AppIntent {
   static var openAppWhenRun = false
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
-    .result(dialog: IntentDialog(stringLiteral: ShabbatAnswer.text(entry: false)))
+    .result(dialog: IntentDialog(stringLiteral: SiriAnswer.end(\.shabbatAnswers)))
   }
 }
 
 @available(iOS 16.0, *)
-enum ShabbatAnswer {
-  static func text(entry: Bool) -> String {
-    guard let saved = SavedShabbatot.load() else { return SavedShabbatot.openAppText }
-    let now = Date()
-    let answer = entry ? saved.nextToStart(at: now)?.siriEntry : saved.next(at: now)?.siriExit
-    if let answer { return answer }
-    return saved.staleText.isEmpty ? SavedShabbatot.openAppText : saved.staleText
+struct HolidayStartIntent: AppIntent {
+  static var title: LocalizedStringResource = "Holiday start time"
+  static var description = IntentDescription("Says when the next holiday begins.")
+  static var openAppWhenRun = false
+
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    .result(dialog: IntentDialog(stringLiteral: SiriAnswer.start(\.holidayAnswers)))
+  }
+}
+
+@available(iOS 16.0, *)
+struct HolidayEndIntent: AppIntent {
+  static var title: LocalizedStringResource = "Holiday end time"
+  static var description = IntentDescription("Says when the holiday ends.")
+  static var openAppWhenRun = false
+
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    .result(dialog: IntentDialog(stringLiteral: SiriAnswer.end(\.holidayAnswers)))
+  }
+}
+
+@available(iOS 16.0, *)
+struct FastStartIntent: AppIntent {
+  static var title: LocalizedStringResource = "Fast start time"
+  static var description = IntentDescription("Says when the next fast begins.")
+  static var openAppWhenRun = false
+
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    .result(dialog: IntentDialog(stringLiteral: SiriAnswer.start(\.fastAnswers)))
+  }
+}
+
+@available(iOS 16.0, *)
+struct FastEndIntent: AppIntent {
+  static var title: LocalizedStringResource = "Fast end time"
+  static var description = IntentDescription("Says when the fast ends.")
+  static var openAppWhenRun = false
+
+  func perform() async throws -> some IntentResult & ProvidesDialog {
+    .result(dialog: IntentDialog(stringLiteral: SiriAnswer.end(\.fastAnswers)))
+  }
+}
+
+@available(iOS 16.0, *)
+enum SiriAnswer {
+  /// When the next one that has not started yet starts.
+  static func start(_ answers: KeyPath<SavedTimes, [SavedAnswer]>) -> String {
+    text { saved, now in saved[keyPath: answers].first { $0.startAt > now }?.startText }
+  }
+
+  /// When the current one, or else the next one, ends.
+  static func end(_ answers: KeyPath<SavedTimes, [SavedAnswer]>) -> String {
+    text { saved, now in saved[keyPath: answers].first { $0.endAt > now }?.endText }
+  }
+
+  private static func text(_ answer: (SavedTimes, Date) -> String?) -> String {
+    guard let saved = SavedTimes.load() else { return SavedTimes.openAppText }
+    if let answer = answer(saved, Date()) { return answer }
+    return saved.staleText.isEmpty ? SavedTimes.openAppText : saved.staleText
   }
 }
 
@@ -62,6 +115,46 @@ struct KodeshShortcuts: AppShortcutsProvider {
       ],
       shortTitle: "Shabbat end time",
       systemImageName: "moon.stars"
+    )
+    AppShortcut(
+      intent: HolidayStartIntent(),
+      phrases: [
+        "When does the holiday start in \(.applicationName)",
+        "When does the holiday begin in \(.applicationName)",
+        "Holiday start time in \(.applicationName)",
+      ],
+      shortTitle: "Holiday start time",
+      systemImageName: "sparkles"
+    )
+    AppShortcut(
+      intent: HolidayEndIntent(),
+      phrases: [
+        "When does the holiday end in \(.applicationName)",
+        "When is the holiday over in \(.applicationName)",
+        "Holiday end time in \(.applicationName)",
+      ],
+      shortTitle: "Holiday end time",
+      systemImageName: "moon"
+    )
+    AppShortcut(
+      intent: FastStartIntent(),
+      phrases: [
+        "When does the fast start in \(.applicationName)",
+        "When does the fast begin in \(.applicationName)",
+        "Fast start time in \(.applicationName)",
+      ],
+      shortTitle: "Fast start time",
+      systemImageName: "hourglass"
+    )
+    AppShortcut(
+      intent: FastEndIntent(),
+      phrases: [
+        "When does the fast end in \(.applicationName)",
+        "When is the fast over in \(.applicationName)",
+        "Fast end time in \(.applicationName)",
+      ],
+      shortTitle: "Fast end time",
+      systemImageName: "fork.knife"
     )
   }
 }

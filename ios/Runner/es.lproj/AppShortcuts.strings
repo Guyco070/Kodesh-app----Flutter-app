@@ -7,3 +7,15 @@
 "When is Shabbat over in ${applicationName}" = "Cuándo acaba Shabat en ${applicationName}";
 "Shabbat end time in ${applicationName}" = "Hora de fin de Shabat en ${applicationName}";
 "Havdalah time in ${applicationName}" = "Hora de Havdalá en ${applicationName}";
+"When does the holiday start in ${applicationName}" = "Cuándo empieza la fiesta en ${applicationName}";
+"When does the holiday begin in ${applicationName}" = "Cuándo comienza la fiesta en ${applicationName}";
+"Holiday start time in ${applicationName}" = "Hora de inicio de la fiesta en ${applicationName}";
+"When does the holiday end in ${applicationName}" = "Cuándo termina la fiesta en ${applicationName}";
+"When is the holiday over in ${applicationName}" = "Cuándo acaba la fiesta en ${applicationName}";
+"Holiday end time in ${applicationName}" = "Hora de fin de la fiesta en ${applicationName}";
+"When does the fast start in ${applicationName}" = "Cuándo empieza el ayuno en ${applicationName}";
+"When does the fast begin in ${applicationName}" = "Cuándo comienza el ayuno en ${applicationName}";
+"Fast start time in ${applicationName}" = "Hora de inicio del ayuno en ${applicationName}";
+"When does the fast end in ${applicationName}" = "Cuándo termina el ayuno en ${applicationName}";
+"When is the fast over in ${applicationName}" = "Cuándo acaba el ayuno en ${applicationName}";
+"Fast end time in ${applicationName}" = "Hora de fin del ayuno en ${applicationName}";

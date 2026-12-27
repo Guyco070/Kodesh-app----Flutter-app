@@ -7,13 +7,13 @@ import 'package:http/http.dart';
 import 'package:kodesh_app/api/l10n/app_localizations.dart';
 import 'package:kodesh_app/helpers/app_logger.dart';
 import 'package:kodesh_app/helpers/dates.dart';
-import 'package:kodesh_app/helpers/shabbat_widget_data.dart';
-import 'package:kodesh_app/helpers/upcoming_shabbatot.dart';
+import 'package:kodesh_app/helpers/home_widget_data.dart';
+import 'package:kodesh_app/helpers/upcoming_times.dart';
 
-/// Saves the times of the next [_weeksAhead] Shabbatot where the home-screen
-/// widgets (Android and iOS, which iOS also shows in CarPlay) and the Siri
-/// shortcuts read them, and asks the widgets to redraw. Saving several weeks
-/// keeps them right when the app isn't opened for a while. Does nothing on
+/// Saves the Shabbat, holiday and fast times of the next [_weeksAhead] weeks
+/// where the home-screen widgets (Android and iOS, which iOS also shows in
+/// CarPlay) and the Siri shortcuts read them, and asks the widgets to redraw.
+/// Saving many weeks keeps them right when the app isn't opened for a while. Does nothing on
 /// the web and on desktop.
 abstract final class HomeWidgetService {
   /// The App Group shared by the iOS app and its widget extension. Must match
@@ -27,7 +27,9 @@ abstract final class HomeWidgetService {
   /// The Android widget's provider class.
   static const androidProvider = 'com.pressondev.kodesh.ShabbatWidgetProvider';
 
-  static const _weeksAhead = 12;
+  /// Enough for Siri to know the next holiday even right after Sukkot, about
+  /// half a year before Pesach.
+  static const _weeksAhead = 40;
 
   static bool get _isSupported =>
       !kIsWeb &&
@@ -42,7 +44,7 @@ abstract final class HomeWidgetService {
   /// must not overwrite it.
   static String? _latestRequest;
 
-  /// Fetches and saves the coming Shabbatot of [cityCode]
+  /// Fetches and saves the coming times of [cityCode]
   /// ("CC-Name|geonamesId") with text in [languageCode]. On failure the
   /// widgets keep what was saved before.
   static Future<void> refresh({
@@ -59,10 +61,9 @@ abstract final class HomeWidgetService {
     try {
       final items = await _fetchItems(cityCode, languageCode, now);
       if (request != _latestRequest) return;
-      final data = shabbatWidgetData(
-        shabbatot: upcomingShabbatot(items),
+      final data = homeWidgetData(
+        times: upcomingTimes(items),
         now: now,
-        cityCode: cityCode,
         cityName: cityName,
         l: lookupAppLocalizations(Locale(languageCode)),
       );
@@ -72,7 +73,7 @@ abstract final class HomeWidgetService {
         await HomeWidget.setAppGroupId(appGroupId);
       }
       await HomeWidget.saveWidgetData<String>(
-        ShabbatWidgetKeys.storage,
+        HomeWidgetKeys.storage,
         jsonEncode(data),
       );
       await HomeWidget.updateWidget(
@@ -95,14 +96,18 @@ abstract final class HomeWidgetService {
     String languageCode,
     DateTime now,
   ) async {
-    // From yesterday, so that on Shabbat its own candle lighting is included.
-    final from = DateTime(now.year, now.month, now.day - 1);
+    // From three days ago, so that during a Shabbat next to a two-day holiday
+    // the first candle lighting is included.
+    final from = DateTime(now.year, now.month, now.day - 3);
     final to = DateTime(now.year, now.month, now.day + 7 * _weeksAhead);
     final url = Uri.https('www.hebcal.com', '/hebcal', {
       'v': '1',
       'cfg': 'json',
       'c': 'on',
       's': 'on',
+      // Major holidays and minor fasts.
+      'maj': 'on',
+      'mf': 'on',
       // Havdalah at nightfall, as in the /shabbat API the app shows.
       'M': 'on',
       'leyning': 'off',

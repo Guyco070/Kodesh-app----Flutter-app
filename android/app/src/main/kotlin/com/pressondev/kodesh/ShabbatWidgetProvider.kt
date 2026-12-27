@@ -12,13 +12,13 @@ import es.antonborri.home_widget.HomeWidgetProvider
 import java.util.Date
 
 /**
- * Home-screen widget with the next Shabbat's candle lighting and havdalah,
- * also meant for Android Auto's car widgets: no scrolling, and a compact
+ * Home-screen widget with the start and end of the next Shabbat, holiday or
+ * fast, whichever comes first. Also meant for Android Auto's car widgets: no scrolling, and a compact
  * layout when the space is small.
  *
  * It shows the times the Flutter app saved for the coming weeks. The system
- * redraws it every 30 minutes (updatePeriodMillis), which moves it on to the
- * next Shabbat after havdalah.
+ * redraws it every 30 minutes (updatePeriodMillis), which moves it on to
+ * the next item when one is over.
  */
 class ShabbatWidgetProvider : HomeWidgetProvider() {
 
@@ -28,7 +28,7 @@ class ShabbatWidgetProvider : HomeWidgetProvider() {
       appWidgetIds: IntArray,
       widgetData: SharedPreferences,
   ) {
-    val saved = SavedShabbatot.load(widgetData)
+    val saved = SavedTimes.load(widgetData)
     for (id in appWidgetIds) {
       val options = appWidgetManager.getAppWidgetOptions(id)
       appWidgetManager.updateAppWidget(id, buildViews(context, saved, isCompact(options)))
@@ -42,7 +42,7 @@ class ShabbatWidgetProvider : HomeWidgetProvider() {
       newOptions: Bundle,
   ) {
     super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
-    val saved = SavedShabbatot.load(HomeWidgetPlugin.getData(context))
+    val saved = SavedTimes.load(HomeWidgetPlugin.getData(context))
     appWidgetManager.updateAppWidget(
         appWidgetId,
         buildViews(context, saved, isCompact(newOptions)),
@@ -55,7 +55,7 @@ class ShabbatWidgetProvider : HomeWidgetProvider() {
 
   private fun buildViews(
       context: Context,
-      saved: SavedShabbatot?,
+      saved: SavedTimes?,
       compact: Boolean,
   ): RemoteViews {
     val views =
@@ -77,8 +77,8 @@ class ShabbatWidgetProvider : HomeWidgetProvider() {
       )
     }
 
-    val shabbat = saved?.next(Date())
-    if (saved == null || shabbat == null) {
+    val item = saved?.next(Date())
+    if (saved == null || item == null) {
       views.setTextViewText(R.id.widget_title, context.getString(R.string.shabbat_widget_name))
       views.setTextViewText(R.id.widget_city, saved?.city.orEmpty())
       views.setTextViewText(
@@ -90,12 +90,12 @@ class ShabbatWidgetProvider : HomeWidgetProvider() {
       return views
     }
 
-    views.setTextViewText(R.id.widget_title, shabbat.title)
-    views.setTextViewText(R.id.widget_city, "${saved.city} · ${shabbat.date}")
-    views.setTextViewText(R.id.widget_candles_label, saved.candlesLabel)
-    views.setTextViewText(R.id.widget_candles_time, shabbat.candlesTime)
-    views.setTextViewText(R.id.widget_havdalah_label, saved.havdalahLabel)
-    views.setTextViewText(R.id.widget_havdalah_time, shabbat.havdalahTime)
+    views.setTextViewText(R.id.widget_title, item.title)
+    views.setTextViewText(R.id.widget_city, "${saved.city} · ${item.date}")
+    views.setTextViewText(R.id.widget_start_label, item.startLabel)
+    views.setTextViewText(R.id.widget_start_time, item.startTime)
+    views.setTextViewText(R.id.widget_end_label, item.endLabel)
+    views.setTextViewText(R.id.widget_end_time, item.endTime)
     views.setViewVisibility(R.id.widget_times, View.VISIBLE)
     views.setViewVisibility(R.id.widget_message, View.GONE)
     return views

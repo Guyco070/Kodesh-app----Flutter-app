@@ -304,5 +304,9 @@
     "dataSourcesSefaria": "Calendario del Daf Yomi proporcionado por Sefaria (sefaria.org)",
     "widgetOpenAppToUpdate": "Abre Kodesh para actualizar los horarios",
     "siriShabbatEntry": "Shabat comienza en {city} el {day} a las {time}.",
-    "siriShabbatExit": "Shabat termina en {city} el {day} a las {time}."
+    "siriShabbatExit": "Shabat termina en {city} el {day} a las {time}.",
+    "siriHolidayEntry": "{name} comienza en {city} el {day} a las {time}.",
+    "siriHolidayExit": "{name} termina en {city} el {day} a las {time}.",
+    "siriFastStart": "{name}: el ayuno comienza en {city} el {day} a las {time}.",
+    "siriFastEnd": "{name}: el ayuno termina en {city} el {day} a las {time}."
 }

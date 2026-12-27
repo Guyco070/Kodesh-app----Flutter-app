@@ -269,5 +269,9 @@
     "dataSourcesSefaria": "לוח הדף היומי מסופק על ידי ספריא (sefaria.org)",
     "widgetOpenAppToUpdate": "פתחו את קודש לעדכון הזמנים",
     "siriShabbatEntry": "כניסת שבת ב{city} ב{day} בשעה {time}.",
-    "siriShabbatExit": "צאת שבת ב{city} ב{day} בשעה {time}."
+    "siriShabbatExit": "צאת שבת ב{city} ב{day} בשעה {time}.",
+    "siriHolidayEntry": "כניסת {name} ב{city} ב{day} בשעה {time}.",
+    "siriHolidayExit": "צאת {name} ב{city} ב{day} בשעה {time}.",
+    "siriFastStart": "{name}: הצום מתחיל ב{city} ב{day} בשעה {time}.",
+    "siriFastEnd": "{name}: הצום מסתיים ב{city} ב{day} בשעה {time}."
 }

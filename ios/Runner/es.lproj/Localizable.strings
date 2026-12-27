@@ -3,3 +3,11 @@
 "Shabbat end time" = "Fin de Shabat";
 "Says when candle lighting is this Shabbat." = "Dice cuándo es el encendido de velas de este Shabat.";
 "Says when havdalah is this Shabbat." = "Dice cuándo es la Havdalá de este Shabat.";
+"Holiday start time" = "Inicio de la fiesta";
+"Holiday end time" = "Fin de la fiesta";
+"Fast start time" = "Inicio del ayuno";
+"Fast end time" = "Fin del ayuno";
+"Says when the next holiday begins." = "Dice cuándo empieza la próxima fiesta.";
+"Says when the holiday ends." = "Dice cuándo termina la fiesta.";
+"Says when the next fast begins." = "Dice cuándo empieza el próximo ayuno.";
+"Says when the fast ends." = "Dice cuándo termina el ayuno.";

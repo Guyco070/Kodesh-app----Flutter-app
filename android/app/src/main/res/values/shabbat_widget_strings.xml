@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="shabbat_widget_name">Shabbat times</string>
-    <string name="shabbat_widget_description">Candle lighting and havdalah for the coming Shabbat</string>
-    <string name="shabbat_widget_empty">Open Kodesh to load the Shabbat times</string>
+    <string name="shabbat_widget_name">Shabbat and holiday times</string>
+    <string name="shabbat_widget_description">Start and end of the coming Shabbat, holiday or fast</string>
+    <string name="shabbat_widget_empty">Open Kodesh to load the times</string>
 </resources>

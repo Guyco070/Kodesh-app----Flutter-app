@@ -3,3 +3,11 @@
 "Shabbat end time" = "Окончание Шаббата";
 "Says when candle lighting is this Shabbat." = "Сообщает время зажигания свечей в этот Шаббат.";
 "Says when havdalah is this Shabbat." = "Сообщает время Авдалы в этот Шаббат.";
+"Holiday start time" = "Начало праздника";
+"Holiday end time" = "Окончание праздника";
+"Fast start time" = "Начало поста";
+"Fast end time" = "Окончание поста";
+"Says when the next holiday begins." = "Сообщает, когда начинается ближайший праздник.";
+"Says when the holiday ends." = "Сообщает, когда заканчивается праздник.";
+"Says when the next fast begins." = "Сообщает, когда начинается ближайший пост.";
+"Says when the fast ends." = "Сообщает, когда заканчивается пост.";

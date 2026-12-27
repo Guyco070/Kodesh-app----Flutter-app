@@ -1,19 +1,19 @@
 import SwiftUI
 import WidgetKit
 
-// Home Screen, Lock Screen and (iOS 26) CarPlay widget with the next
-// Shabbat's candle lighting and havdalah, from the times the app saved for
-// the coming weeks.
+// Home Screen, Lock Screen and (iOS 26) CarPlay widget with the start
+// and end of the next Shabbat, holiday or fast, from the times the app saved
+// for the coming weeks.
 
 struct ShabbatEntry: TimelineEntry {
   let date: Date
-  let saved: SavedShabbatot?
+  let saved: SavedTimes?
 
-  var shabbat: SavedShabbat? { saved?.next(at: date) }
+  var item: SavedItem? { saved?.next(at: date) }
 
   var message: String {
     if let text = saved?.staleText, !text.isEmpty { return text }
-    return SavedShabbatot.openAppText
+    return SavedTimes.openAppText
   }
 }
 
@@ -23,18 +23,18 @@ struct ShabbatProvider: TimelineProvider {
   }
 
   func getSnapshot(in context: Context, completion: @escaping (ShabbatEntry) -> Void) {
-    completion(ShabbatEntry(date: Date(), saved: SavedShabbatot.load()))
+    completion(ShabbatEntry(date: Date(), saved: SavedTimes.load()))
   }
 
-  /// One entry now and one at each saved havdalah, when the widget moves on to
-  /// the next Shabbat (or to "open the app" after the last one). The app
-  /// reloads the timeline whenever it saves new times.
+  /// One entry now and one at the end of each of the next items, when the
+  /// widget moves on. After the last one the system asks for a new timeline;
+  /// the app also reloads it whenever it saves new times.
   func getTimeline(in context: Context, completion: @escaping (Timeline<ShabbatEntry>) -> Void) {
     let now = Date()
-    let saved = SavedShabbatot.load()
-    let changes = (saved?.shabbatot ?? []).map(\.havdalahAt).filter { $0 > now }
+    let saved = SavedTimes.load()
+    let changes = (saved?.items ?? []).map(\.showUntil).filter { $0 > now }.sorted().prefix(12)
     let entries = ([now] + changes).map { ShabbatEntry(date: $0, saved: saved) }
-    completion(Timeline(entries: entries, policy: .never))
+    completion(Timeline(entries: entries, policy: changes.isEmpty ? .never : .atEnd))
   }
 }
 
@@ -46,17 +46,20 @@ struct ShabbatWidgetView: View {
     Group {
       switch family {
       case .accessoryInline:
-        if let shabbat = entry.shabbat {
-          Text("🕯 \(shabbat.candlesTime)  ✨ \(shabbat.havdalahTime)")
+        if let item = entry.item {
+          Text(
+            item.isFast
+              ? "⏳ \(item.startTime)  🍽 \(item.endTime)"
+              : "🕯 \(item.startTime)  ✨ \(item.endTime)")
         } else {
           Text(entry.message)
         }
       case .accessoryRectangular:
-        if let saved = entry.saved, let shabbat = entry.shabbat {
+        if let item = entry.item {
           VStack(alignment: .leading, spacing: 2) {
-            Text(shabbat.title).font(.headline).lineLimit(1)
-            Text("\(saved.candlesLabel) \(shabbat.candlesTime)").lineLimit(1)
-            Text("\(saved.havdalahLabel) \(shabbat.havdalahTime)").lineLimit(1)
+            Text(item.title).font(.headline).lineLimit(1)
+            Text("\(item.startLabel) \(item.startTime)").lineLimit(1)
+            Text("\(item.endLabel) \(item.endTime)").lineLimit(1)
           }
           .minimumScaleFactor(0.8)
         } else {
@@ -86,14 +89,18 @@ struct HomeScreenView: View {
   let entry: ShabbatEntry
 
   var body: some View {
-    if let saved = entry.saved, let shabbat = entry.shabbat {
+    if let saved = entry.saved, let item = entry.item {
       VStack(alignment: .leading, spacing: 4) {
-        Text(shabbat.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
-        Text("\(saved.city) · \(shabbat.date)")
+        Text(item.title).font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+        Text("\(saved.city) · \(item.date)")
           .font(.caption).opacity(0.8).lineLimit(1).minimumScaleFactor(0.8)
         Spacer(minLength: 0)
-        TimeRow(symbol: "flame.fill", label: saved.candlesLabel, time: shabbat.candlesTime)
-        TimeRow(symbol: "moon.stars.fill", label: saved.havdalahLabel, time: shabbat.havdalahTime)
+        TimeRow(
+          symbol: item.isFast ? "hourglass" : "flame.fill",
+          label: item.startLabel, time: item.startTime)
+        TimeRow(
+          symbol: item.isFast ? "fork.knife" : "moon.stars.fill",
+          label: item.endLabel, time: item.endTime)
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     } else {
@@ -162,8 +169,8 @@ struct KodeshShabbatWidget: Widget {
     StaticConfiguration(kind: kind, provider: ShabbatProvider()) { entry in
       ShabbatWidgetView(entry: entry)
     }
-    .configurationDisplayName("Shabbat times")
-    .description("Candle lighting and havdalah for the coming Shabbat.")
+    .configurationDisplayName("Shabbat and holiday times")
+    .description("Start and end of the coming Shabbat, holiday or fast.")
     .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryInline])
   }
 }

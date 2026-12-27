@@ -7,3 +7,15 @@
 "When is Shabbat over in ${applicationName}" = "מתי יוצאת שבת ב${applicationName}";
 "Shabbat end time in ${applicationName}" = "מתי צאת שבת ב${applicationName}";
 "Havdalah time in ${applicationName}" = "מתי הבדלה ב${applicationName}";
+"When does the holiday start in ${applicationName}" = "מתי כניסת החג ב${applicationName}";
+"When does the holiday begin in ${applicationName}" = "מתי נכנס החג ב${applicationName}";
+"Holiday start time in ${applicationName}" = "זמן כניסת החג ב${applicationName}";
+"When does the holiday end in ${applicationName}" = "מתי יציאת החג ב${applicationName}";
+"When is the holiday over in ${applicationName}" = "מתי יוצא החג ב${applicationName}";
+"Holiday end time in ${applicationName}" = "מתי צאת החג ב${applicationName}";
+"When does the fast start in ${applicationName}" = "מתי מתחיל הצום ב${applicationName}";
+"When does the fast begin in ${applicationName}" = "מתי כניסת הצום ב${applicationName}";
+"Fast start time in ${applicationName}" = "זמן תחילת הצום ב${applicationName}";
+"When does the fast end in ${applicationName}" = "מתי נגמר הצום ב${applicationName}";
+"When is the fast over in ${applicationName}" = "מתי יוצא הצום ב${applicationName}";
+"Fast end time in ${applicationName}" = "מתי צאת הצום ב${applicationName}";
